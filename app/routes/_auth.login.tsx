@@ -49,8 +49,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       await userState.serialize({
         token: response.data.token,
         email: response.data.email,
-        name: response.data.name,
-        isVerified: response.data.isVerified
+        name: response.data.name
       })
     )
 

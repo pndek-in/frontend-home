@@ -72,16 +72,18 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   let isSuccessful = false
 
-  if ((intent === "edit" || intent === "archive") && !user.isVerified) {
-    headers.append(
-      "Set-Cookie",
-      await globalToast.serialize({ content: "Please verify your email", type: "error" })
-    )
-    return redirect("/dashboard/links", { headers })
-  }
-
   try {
     const userData = await authenticate(user.token)
+    const isChangingLink =
+      intent === "edit" || intent === "archive" || intent === "restore"
+
+    if (isChangingLink && !userData.isVerified) {
+      headers.append(
+        "Set-Cookie",
+        await globalToast.serialize({ content: "Please verify your email", type: "error" })
+      )
+      return redirect("/dashboard/links", { headers })
+    }
 
     if (intent === "create") {
       if (!link) {

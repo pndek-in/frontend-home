@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next"
 import { Icon } from "@iconify-icon/react"
 
 import { userState } from "~/services/cookies.server"
+import { authenticate } from "~/server/auth/authenticate.server"
 import { Link } from "~/components/shared"
 import { Alert } from "~/components/ui/alert"
 import { dashboardMenu } from "~/utils/constants"
@@ -19,7 +20,18 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     return redirect("/login")
   }
 
-  return { user }
+  try {
+    // Sent to the browser, so never include the token
+    const { isVerified } = await authenticate(user.token)
+    return { user: { isVerified } }
+  } catch (err: any) {
+    if (err.status !== 401) throw err
+
+    // Clear the cookie too, or /login would redirect straight back here
+    return redirect("/login", {
+      headers: { "Set-Cookie": await userState.serialize({ token: "" }) }
+    })
+  }
 }
 
 export default function Index() {
