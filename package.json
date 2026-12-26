@@ -14,11 +14,11 @@
     "seed": "dotenv -e .env sequelize db:seed:all"
   },
   "dependencies": {
-    "@ant-design/static-style-extract": "^1.0.2",
+    "@ant-design/static-style-extract": "^2.1.0",
     "@maxmind/geoip2-node": "^7.1.0",
     "@react-router/node": "^8.5.5",
     "@react-router/serve": "^8.5.5",
-    "antd": "^5.25.3",
+    "antd": "^6.7.5",
     "bcrypt": "^6.0.0",
     "chart.js": "^4.6.4",
     "cheerio": "^1.1.0",
