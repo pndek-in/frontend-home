@@ -1,6 +1,5 @@
-import { data, redirect } from "react-router"
+import { data, redirect, useLoaderData } from "react-router"
 import type { LoaderFunctionArgs, MetaFunction } from "react-router"
-import { useLoaderData } from "react-router"
 import { useTranslation } from "react-i18next"
 import { useState, useEffect } from "react"
 

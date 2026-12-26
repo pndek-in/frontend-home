@@ -1,8 +1,6 @@
-import { redirect } from "react-router"
+import { redirect, Outlet, useLoaderData, useLocation } from "react-router"
 import type { ActionFunctionArgs } from "react-router"
-import { Outlet } from "react-router"
 import { useTranslation } from "react-i18next"
-import { useLoaderData, useLocation } from "react-router"
 
 import { userState } from "~/services/cookies.server"
 import { GoogleLogin, Divider } from "~/components/shared"

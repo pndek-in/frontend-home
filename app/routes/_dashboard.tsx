@@ -1,6 +1,5 @@
-import { redirect } from "react-router"
+import { redirect, Outlet, useLoaderData, useLocation } from "react-router"
 import type { LoaderFunctionArgs } from "react-router"
-import { Outlet, useLoaderData, useLocation } from "react-router"
 import { useTranslation } from "react-i18next"
 import { Icon } from "@iconify-icon/react"
 

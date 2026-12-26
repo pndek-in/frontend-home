@@ -1,6 +1,5 @@
-import { redirect } from "react-router"
+import { redirect, useActionData } from "react-router"
 import type { ActionFunctionArgs, MetaFunction } from "react-router"
-import { useActionData } from "react-router"
 import { useTranslation } from "react-i18next"
 
 import { AuthForm } from "~/components/shared"

@@ -1,8 +1,7 @@
-import { data } from "react-router"
+import { data, useActionData } from "react-router"
 import type { MetaFunction, ActionFunctionArgs } from "react-router"
 import { useTranslation } from "react-i18next"
 import { useState } from "react"
-import { useActionData } from "react-router"
 
 import { userState, globalToast } from "~/services/cookies.server"
 import { Dashboard } from "~/components"
