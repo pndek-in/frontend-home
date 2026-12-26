@@ -77,7 +77,7 @@ export default function DashboardTotalVisitor({
     <Card elevation="raised">
       <Card.Header title={title} />
       <Card.Body className="pt-0">
-        <div className={isVerified ? "" : "select-none blur-sm"}>
+        <div className={isVerified ? "" : "select-none blur-xs"}>
           <Line options={options} data={chartData} />
         </div>
       </Card.Body>

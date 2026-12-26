@@ -99,7 +99,7 @@ export default function EditLink({
         id={`edit-link-${data.linkId}`}
         method="post"
         action="/dashboard/links"
-        className="space-y-4 pb-6"
+        className="space-y-4 pt-4 pb-6"
       >
         <input type="hidden" name="linkId" value={data.linkId} />
 
@@ -166,7 +166,6 @@ export default function EditLink({
           name="intent"
           value="edit"
           isBlock
-          className="mt-2"
         >
           {t("save")}
         </Button>

@@ -26,7 +26,7 @@ export default function Navbar({
   const homeLink = isDashboard ? "/dashboard" : "/"
 
   return (
-    <header className="bg-surface/80 backdrop-blur border-b border-line h-[64px] sticky top-0 z-30">
+    <header className="bg-surface/80 backdrop-blur-sm border-b border-line h-[64px] sticky top-0 z-30">
       <nav className="lg:max-w-7xl mx-auto flex flex-row-reverse sm:flex-row justify-between items-center p-5 h-16">
         <div className="sm:hidden flex items-center">
           <Drawer homeLink={homeLink} isLoggedIn={isLoggedIn} />

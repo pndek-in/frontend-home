@@ -71,7 +71,7 @@ export default function DashboardSettings() {
         subtitle={t("page-settings-subtitle")}
       />
 
-      <Card elevation="raised" className="!overflow-visible">
+      <Card elevation="raised" className="overflow-visible!">
         <Card.Body className="space-y-5">
           <Tabs
             variant="pill"

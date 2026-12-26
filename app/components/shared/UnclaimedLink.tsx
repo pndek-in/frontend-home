@@ -29,7 +29,7 @@ export default function UnclaimedLink({ linkData }: UnclaimedLinkProps) {
   }
 
   return (
-    <Card elevation="raised" className="border-brand/40 !overflow-visible">
+    <Card elevation="raised" className="border-brand/40 overflow-visible!">
       <Card.Body className="space-y-3">
         <div className="flex flex-col gap-1 text-left">
           <div className="flex items-center gap-2">

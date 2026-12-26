@@ -114,7 +114,7 @@ export default function Drawer({ isLoggedIn, homeLink }: DrawerProps) {
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs"
           onClick={() => setIsOpen(false)}
         ></div>
       )}

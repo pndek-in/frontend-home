@@ -48,7 +48,7 @@ export default function DashboardTopFive({
               <tr
                 key={index}
                 className={`border-b border-line-subtle text-fg transition-colors hover:bg-surface-hover ${
-                  context.user.isVerified ? "" : "select-none blur-sm"
+                  context.user.isVerified ? "" : "select-none blur-xs"
                 }`}
               >
                 <td className="px-3 py-2 text-left">
