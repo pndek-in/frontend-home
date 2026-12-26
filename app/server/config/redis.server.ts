@@ -1,13 +1,17 @@
 import { createClient } from "redis"
 
-type RedisClient = ReturnType<typeof createClient>
+type RedisClient = Awaited<ReturnType<typeof createRedisClient>>
 
 declare global {
   var __redisClient: RedisClient | undefined
 }
 
-async function createRedisClient(): Promise<RedisClient> {
-  const client = createClient({ url: process.env.REDIS_URL })
+async function createRedisClient() {
+  const client = createClient({
+    url: process.env.REDIS_URL,
+    // redis v6 defaults to RESP3, which needs Redis server 6+
+    RESP: 2
+  })
 
   client.on("connect", () => console.log("Redis client connected"))
   client.on("error", (err) => console.log(`Redis error: ${err}`))
