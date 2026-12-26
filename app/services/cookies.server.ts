@@ -7,7 +7,12 @@ const defaultOptions = {
   secure: process.env.NODE_ENV === "production"
 } as const
 
-export const unclaimedLink = createCookie("link", defaultOptions)
+// Holding this cookie is what allows claiming the link, so it must be signed
+export const unclaimedLink = createCookie("link", {
+  ...defaultOptions,
+  secrets: [process.env.JWT_SECRET!]
+})
+// Not signed: only trust `token`, by passing it to `authenticate`
 export const userState = createCookie("user", defaultOptions)
 export const globalToast = createCookie("toast", {
   ...defaultOptions,
