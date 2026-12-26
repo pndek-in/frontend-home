@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./checkbox.css";
 
 export interface CheckboxProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {

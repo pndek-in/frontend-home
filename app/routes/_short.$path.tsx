@@ -1,30 +1,30 @@
-import { redirect, data } from "@remix-run/node"
-import { useParams } from "@remix-run/react"
+import { redirect, data, useParams, useLoaderData, Form } from "react-router"
 import { useState, useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import type {
   ActionFunctionArgs,
   MetaFunction,
   LoaderFunctionArgs
-} from "@remix-run/node"
-import { useLoaderData, Form } from "@remix-run/react"
+} from "react-router"
 import { visitorCookie } from "~/services/cookies.server"
 import { fetchMetadata } from "~/services/preview.server"
 import { Button, Input } from "~/components/shared"
 import { findUniqueLink } from "~/server/services/link.server"
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
+export const handle = {
+  i18n: ["common", "meta"]
+}
+
+export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   const { t } = useTranslation("meta")
-  if (!data) {
+  if (!loaderData) {
     return [
       { title: t("meta-home-title") },
       { name: "description", content: t("meta-home-desc") }
     ]
   }
 
-  const { response } = data?.data || {
-    response: { url: "", hasSecretCode: false, metaData: null }
-  }
+  const { response } = loaderData
   if (response.hasSecretCode) {
     return [
       { title: t("meta-home-title") },
@@ -74,12 +74,11 @@ function getIpAddress(request: Request): string {
   )
 }
 
-export const action = async ({ request }: ActionFunctionArgs) => {
+export const action = async ({ request, url }: ActionFunctionArgs) => {
   const formData = await request.formData()
   const secretCode = (formData.get("secretCode") as string) || ""
-  const currentUrl = new URL(request.url)
-  const path = currentUrl.pathname.split("/").pop() || ""
-  const source = currentUrl.searchParams.get("s") || "web"
+  const path = url.pathname.split("/").pop() || ""
+  const source = url.searchParams.get("s") || "web"
   const visitor = await getVisitor(request)
   const userAgent = request.headers.get("user-agent") || "node-fetch"
   const ipAddress = getIpAddress(request)
@@ -114,10 +113,9 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   }
 }
 
-export async function loader({ request }: LoaderFunctionArgs) {
-  const currentUrl = new URL(request.url)
-  const path = currentUrl.pathname.split("/").pop() || ""
-  const source = currentUrl.searchParams.get("s") || "web"
+export async function loader({ request, url }: LoaderFunctionArgs) {
+  const path = url.pathname.split("/").pop() || ""
+  const source = url.searchParams.get("s") || "web"
   const visitor = await getVisitor(request)
   const userAgent = request.headers.get("user-agent") || "node-fetch"
   const ipAddress = getIpAddress(request)
@@ -169,29 +167,27 @@ export default function Redirect() {
   const { t } = useTranslation("common")
   const params = useParams()
   const unique = params.path
-  const { data } = useLoaderData<typeof loader>()
+  const { response } = useLoaderData<typeof loader>()
 
   const COUNTDOWN = 5
   const [countdown, setCountdown] = useState(COUNTDOWN)
   const [redirectFailed, setRedirectFailed] = useState(false)
 
   useEffect(() => {
-    if (typeof window === "undefined") return
+    // Locked links have no URL until they are unlocked
+    if (!response.url) return
 
     if (countdown > 0) {
       const timer = setTimeout(() => setCountdown(countdown - 1), 1000)
       return () => clearTimeout(timer)
     } else {
-      window.location.href = data.response.url
+      window.location.href = response.url
 
       const fallbackTimer = setTimeout(() => setRedirectFailed(true), 2000)
       return () => clearTimeout(fallbackTimer)
     }
-  }, [countdown, data.response.url])
+  }, [countdown, response.url])
 
-  if (!data) return <div>Loading...</div>
-
-  const { response } = data
   if (response.hasSecretCode) {
     return (
       <div className="min-h-[calc(100vh-64px-60px)] flex justify-center items-center">
@@ -229,10 +225,10 @@ export default function Redirect() {
         <p className="mb-4 text-lg">
           Redirecting to:{" "}
           <a
-            href={data.response.url}
+            href={response.url ?? undefined}
             className="font-semibold text-blue-600 hover:underline cursor-pointer"
           >
-            {data.response.url}
+            {response.url}
           </a>
         </p>
         <p className="text-lg font-bold mb-3">

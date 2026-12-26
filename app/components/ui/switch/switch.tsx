@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./switch.css";
 
 export type SwitchSize = "sm" | "md";
 

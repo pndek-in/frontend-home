@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./popover.css";
 
 export type PopoverSide = "bottom" | "top";
 export type PopoverAlign = "start" | "center" | "end";

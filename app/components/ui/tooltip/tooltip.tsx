@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./tooltip.css";
 
 export type TooltipSide = "top" | "bottom" | "left" | "right";
 

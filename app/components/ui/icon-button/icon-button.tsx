@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./icon-button.css";
 
 export type IconButtonVariant = "ghost" | "secondary" | "primary";
 export type IconButtonSize = "sm" | "md" | "lg";

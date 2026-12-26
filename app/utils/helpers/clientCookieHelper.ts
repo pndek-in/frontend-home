@@ -17,7 +17,7 @@ function stringify(
     path: "/",
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: import.meta.env.PROD,
     ...options
   })
   return cookie

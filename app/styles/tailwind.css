@@ -1,8 +1,61 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Imported without cascade layers on purpose: components/ui, antd and toast
+   styles are unlayered, and unlayered rules always beat layered ones.
+
+   `inline reference` keeps Tailwind's own theme values out of :root. The JLDS
+   tokens below reuse names like --text-sm and --radius-lg with other values,
+   and would otherwise change what `text-sm` or `rounded-lg` mean. */
+@import "tailwindcss/theme.css" theme(inline reference);
+@import "tailwindcss/preflight.css";
+@import "./base.css";
+@import "tailwindcss/utilities.css" source("..");
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+/* Bridge the JLDS design tokens to Tailwind utilities. Each token's value swaps
+   under [data-theme="dark"], so these utilities are theme-aware WITHOUT a
+   `dark:` variant. */
+@theme inline reference {
+  --color-app: var(--bg-app);
+  --color-subtle: var(--bg-subtle);
+
+  --color-surface: var(--surface-card);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-hover: var(--surface-hover);
+
+  --color-fg: var(--text-primary);
+  --color-fg-muted: var(--text-secondary);
+  --color-fg-subtle: var(--text-tertiary);
+  --color-fg-inverse: var(--text-inverse);
+  --color-fg-onbrand: var(--text-on-brand);
+
+  --color-line: var(--border-default);
+  --color-line-subtle: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+
+  --color-brand: var(--accent);
+  --color-brand-hover: var(--accent-hover);
+  --color-brand-subtle: var(--accent-subtle);
+  --color-brand-text: var(--text-brand);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --radius-card: var(--radius-card);
+  --radius-control: var(--radius-control);
+
+  --shadow-token: var(--shadow-md);
+  --shadow-token-lg: var(--shadow-lg);
+  --shadow-token-xl: var(--shadow-xl);
+}
 
 /* ============================================================
    JLDS Design System — design tokens & base styles

@@ -1,4 +1,4 @@
-import { redirect } from "@remix-run/node"
+import { redirect } from "react-router"
 import { userState, globalToast } from "~/services/cookies.server"
 
 export const action = async () => {

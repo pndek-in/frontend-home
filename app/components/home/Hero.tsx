@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next"
-import { Form, useOutletContext } from "@remix-run/react"
+import { Form, useOutletContext } from "react-router"
 import { useEffect, useRef } from "react"
 import { Icon } from "@iconify-icon/react"
 
@@ -53,7 +53,7 @@ export default function Hero({ isSuccess, linkData }: HeroProps) {
         }}
       />
       <div className="relative z-10 mx-auto flex min-h-[calc(100vh-64px-60px-136px-80px)] w-full max-w-3xl flex-col items-center justify-center p-5 text-center">
-        <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-fg md:text-6xl">
+        <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-fg md:text-6xl md:leading-none">
           {t("hero-header")}
         </h1>
         <h2 className="mt-5 max-w-xl text-base font-medium text-fg-muted md:text-lg">

@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./tag.css";
 
 export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   selected?: boolean;

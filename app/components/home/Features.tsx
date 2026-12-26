@@ -48,7 +48,7 @@ export default function Features() {
   ]
 
   return (
-    <div className="xl:max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-3 md:space-x-10 space-y-3 md:space-y-0 mb-40 min-h-[136px] px-5">
+    <div className="xl:max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-10 mb-40 min-h-[136px] px-5">
       {features.map((feature, index) => (
         <Feature key={index} {...feature} />
       ))}

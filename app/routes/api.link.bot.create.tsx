@@ -1,5 +1,4 @@
-import { json } from "@remix-run/node"
-import type { ActionFunctionArgs } from "@remix-run/node"
+import type { ActionFunctionArgs } from "react-router"
 import { authenticateBot } from "~/server/auth/authenticate.server"
 import { createLink } from "~/server/services/link.server"
 
@@ -12,8 +11,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const userData = await authenticateBot(token)
     const body = await request.json()
     const response = await createLink(body, userData.userId, source)
-    return json(response, { status: 201 })
+    return Response.json(response, { status: 201 })
   } catch (err: any) {
-    return json({ message: err.message }, { status: err.status || 500 })
+    return Response.json({ message: err.message }, { status: err.status || 500 })
   }
 }

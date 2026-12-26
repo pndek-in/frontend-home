@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./segmented-control.css";
 
 export interface SegmentedOption {
   value: string;

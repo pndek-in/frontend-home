@@ -1,8 +1,6 @@
-import { json } from "@remix-run/node"
-import type { LinksFunction, LoaderFunctionArgs } from "@remix-run/node"
+import type { LinksFunction, LoaderFunctionArgs } from "react-router"
 import {
   Links,
-  LiveReload,
   Meta,
   Outlet,
   Scripts,
@@ -11,22 +9,19 @@ import {
   isRouteErrorResponse,
   useRouteError,
   useMatches
-} from "@remix-run/react"
+} from "react-router"
 import { useMemo, useState, useEffect } from "react"
-import { useChangeLanguage } from "remix-i18next"
 import { useTranslation } from "react-i18next"
 import { ToastContainer, toast } from "react-toastify"
-import toastStyle from "react-toastify/dist/ReactToastify.css"
+import toastStyle from "react-toastify/dist/ReactToastify.css?url"
 
-import { cssBundleHref } from "@remix-run/css-bundle"
-
-import styles from "~/styles/tailwind.css"
-import antd from "~/styles/antd.css"
+import ui from "~/styles/ui.css?url"
+import styles from "~/styles/tailwind.css?url"
+import antd from "~/styles/antd.css?url"
 import { Theme } from "~/types/theme"
 import { getThemeFromCookies } from "~/services/theme.server"
 import { userState, globalToast } from "~/services/cookies.server"
-import i18next from "~/services/i18next.server"
-import { getLocale } from "~/utils/helpers"
+import { getLocale, i18nextMiddleware } from "~/middleware/i18next.server"
 import { Footer, Navbar, Loading } from "~/components"
 
 type ToastData = {
@@ -34,12 +29,10 @@ type ToastData = {
   type?: "success" | "error" | "info"
 }
 
-export async function loader({ request }: LoaderFunctionArgs) {
-  let locale = getLocale(request)
-  if (!locale) {
-    locale = await i18next.getLocale(request) // ? <- this always return the browser language"
-  }
+export const middleware = [i18nextMiddleware]
 
+export async function loader({ request, url, context }: LoaderFunctionArgs) {
+  const locale = getLocale(context)
   const theme = getThemeFromCookies(request)
   const user = (await userState.parse(request.headers.get("Cookie"))) || {}
   const isLoggedIn = Boolean(user.token)
@@ -47,9 +40,9 @@ export async function loader({ request }: LoaderFunctionArgs) {
   const toastData: ToastData | null =
     (await globalToast.parse(request.headers.get("Cookie"))) || null
 
-  const pathname = new URL(request.url).pathname
+  const pathname = url.pathname
 
-  return json({ locale, theme, toastData, isLoggedIn, pathname })
+  return { locale, theme, toastData, isLoggedIn, pathname }
 }
 
 export const handle = {
@@ -66,7 +59,7 @@ export const links: LinksFunction = () => [
     href: "/favicon.svg",
     type: "image/svg+xml"
   },
-  ...(cssBundleHref ? [{ rel: "stylesheet", href: cssBundleHref }] : []),
+  { rel: "stylesheet", href: ui },
   { rel: "stylesheet", href: styles },
   { rel: "stylesheet", href: antd },
   { rel: "stylesheet", href: toastStyle },
@@ -142,11 +135,13 @@ export default function App() {
   }
 
   const { i18n } = useTranslation()
-  // This hook will change the i18n instance language to the current locale
+  // This effect will change the i18n instance language to the current locale
   // detected by the loader, this way, when we do something to change the
   // language, this locale will change and i18next will load the correct
   // translation files
-  useChangeLanguage(locale)
+  useEffect(() => {
+    if (i18n.language !== locale) i18n.changeLanguage(locale)
+  }, [locale, i18n])
 
   const htmlProps = useMemo(() => {
     return {
@@ -227,7 +222,6 @@ export default function App() {
         <Footer />
         <ScrollRestoration />
         <Scripts />
-        <LiveReload />
       </body>
     </html>
   )

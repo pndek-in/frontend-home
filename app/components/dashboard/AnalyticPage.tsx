@@ -1,4 +1,4 @@
-import { Form, useOutletContext } from "@remix-run/react"
+import { Form, useOutletContext } from "react-router"
 import { useTranslation } from "react-i18next"
 import {
   TotalVisitor,
@@ -59,7 +59,7 @@ export default function AnalyticPage({
             key={detail.title + detail.value}
             label={t(detail.title)}
             value={
-              <span className={isVerified ? "" : "select-none blur-sm"}>
+              <span className={isVerified ? "" : "select-none blur-xs"}>
                 <Counter total={isVerified ? detail.value : 0} />
               </span>
             }

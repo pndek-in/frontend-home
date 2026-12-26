@@ -1,6 +1,5 @@
-import { json, redirect } from "@remix-run/node"
-import type { ActionFunctionArgs, MetaFunction } from "@remix-run/node"
-import { useActionData } from "@remix-run/react"
+import { redirect, useActionData } from "react-router"
+import type { ActionFunctionArgs, MetaFunction } from "react-router"
 import { useTranslation } from "react-i18next"
 
 import { AuthForm } from "~/components/shared"
@@ -35,7 +34,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   if (!email) errors.email = "Email is required"
   if (!password) errors.password = "Password is required"
-  if (Object.keys(errors).length > 0) return json({ errors })
+  if (Object.keys(errors).length > 0) return { errors }
 
   try {
     const response = await login({ email, password })
@@ -57,7 +56,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
     return redirect("/dashboard", { headers })
   } catch (err: any) {
-    return json({ errors: { toast: err.message } })
+    return { errors: { toast: err.message } }
   }
 }
 

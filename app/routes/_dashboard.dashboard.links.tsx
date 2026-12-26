@@ -1,10 +1,9 @@
-import { json, redirect } from "@remix-run/node"
+import { data, redirect, useActionData, useLoaderData, useNavigate } from "react-router"
 import type {
   MetaFunction,
   ActionFunctionArgs,
   LoaderFunctionArgs
-} from "@remix-run/node"
-import { useActionData, useLoaderData, useNavigate } from "@remix-run/react"
+} from "react-router"
 import { useTranslation } from "react-i18next"
 import { Icon } from "@iconify-icon/react"
 import { useState } from "react"
@@ -32,10 +31,10 @@ export const meta: MetaFunction = () => {
   return [{ title: t("meta-dashboard-link-title") }]
 }
 
-export async function loader({ request }: LoaderFunctionArgs) {
+export async function loader({ request, url }: LoaderFunctionArgs) {
   const user = (await userState.parse(request.headers.get("Cookie"))) || {}
   const linkData = (await unclaimedLink.parse(request.headers.get("Cookie"))) || {}
-  const { searchParams } = new URL(request.url)
+  const { searchParams } = url
   const status = searchParams.get("status")
 
   if (!(status === "active" || status === "inactive")) {
@@ -55,7 +54,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
     right: lists.filter((_: any, i: number) => i % 2 === 1)
   }
 
-  return json({ lists, masonryLists, status: statusNum, linkData })
+  return { lists, masonryLists, status: statusNum, linkData }
 }
 
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -157,7 +156,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     )
   }
 
-  return json({ success: isSuccessful }, { headers })
+  return data({ success: isSuccessful }, { headers })
 }
 
 export default function DashboardLinks() {

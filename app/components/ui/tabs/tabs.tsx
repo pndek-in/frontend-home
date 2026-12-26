@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./tabs.css";
 
 export type TabItem =
   | string

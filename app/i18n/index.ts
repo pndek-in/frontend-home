@@ -6,6 +6,19 @@ export default {
   fallbackLng: "en",
   // The default namespace of i18next is "translation", but you can customize it here
   defaultNS: "common",
+  // Every namespace in public/locales
+  namespaces: [
+    "about",
+    "auth",
+    "common",
+    "dashboard",
+    "error",
+    "home",
+    "meta",
+    "privacy",
+    "tos",
+    "validation"
+  ],
   // Disabling suspense is recommended
   react: { useSuspense: false }
 }

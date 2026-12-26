@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./divider.css";
 
 export type DividerOrientation = "horizontal" | "vertical";
 

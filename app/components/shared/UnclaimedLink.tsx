@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next"
-import { Form } from "@remix-run/react"
+import { Form } from "react-router"
 import { toast } from "react-toastify"
 import { Icon } from "@iconify-icon/react"
 
@@ -29,7 +29,7 @@ export default function UnclaimedLink({ linkData }: UnclaimedLinkProps) {
   }
 
   return (
-    <Card elevation="raised" className="border-brand/40 !overflow-visible">
+    <Card elevation="raised" className="border-brand/40 overflow-visible!">
       <Card.Body className="space-y-3">
         <div className="flex flex-col gap-1 text-left">
           <div className="flex items-center gap-2">

@@ -1,0 +1,4 @@
+/* Tailwind 3 defaults this app was designed with. Loaded before the utilities
+   so that zero-specificity ones such as divide-* can still override them. */
+*, *::before, *::after, ::backdrop, ::file-selector-button { border-color: #e5e7eb; }
+button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }

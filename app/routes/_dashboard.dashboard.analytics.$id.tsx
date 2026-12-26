@@ -1,16 +1,15 @@
-import { json } from "@remix-run/node"
 import type {
   MetaFunction,
   LoaderFunctionArgs,
   ActionFunctionArgs
-} from "@remix-run/node"
+} from "react-router"
 import { useEffect, useState } from "react"
 import {
   useLoaderData,
   useActionData,
   useParams,
   ShouldRevalidateFunction
-} from "@remix-run/react"
+} from "react-router"
 import { useTranslation } from "react-i18next"
 import dayjs from "dayjs"
 
@@ -28,7 +27,7 @@ export const meta: MetaFunction = () => {
   return [{ title: t("meta-dashboard-analytics-title") }]
 }
 
-const emptyStats = { counters: [], chart: { labels: [], data: [] }, tables: [], link: { path: "" } }
+const emptyStats: Awaited<ReturnType<typeof getLinkStats>>["data"] = { counters: [], chart: { labels: [], data: [] }, tables: [], link: { path: "" } }
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
   const maxRange = 14
@@ -49,7 +48,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
     stats = response.data || emptyStats
   } catch {}
 
-  return json({ stats, maxRange })
+  return { stats, maxRange }
 }
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
@@ -75,7 +74,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     stats = response.data || emptyStats
   } catch {}
 
-  return json({ stats })
+  return { stats }
 }
 
 export const shouldRevalidate: ShouldRevalidateFunction = ({

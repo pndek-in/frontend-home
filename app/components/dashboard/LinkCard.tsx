@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { useState, useCallback } from "react"
-import { Form, useOutletContext } from "@remix-run/react"
+import { Form, useOutletContext } from "react-router"
 import { Icon } from "@iconify-icon/react"
 import dayjs from "dayjs"
 import "dayjs/locale/id.js"
@@ -57,7 +57,7 @@ export default function LinkCard({ data, isSuccess }: LinkCardProps) {
   }, [])
 
   return (
-    <Card elevation="raised" className="h-min w-full !overflow-visible">
+    <Card elevation="raised" className="h-min w-full overflow-visible!">
       <Card.Body className="space-y-3">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">

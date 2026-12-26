@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { Icon } from "@iconify-icon/react"
-import { Form, useLocation } from "@remix-run/react"
+import { Form, useLocation } from "react-router"
 import { useTranslation } from "react-i18next"
 import dayjs from "dayjs"
 
@@ -114,7 +114,7 @@ export default function Drawer({ isLoggedIn, homeLink }: DrawerProps) {
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs"
           onClick={() => setIsOpen(false)}
         ></div>
       )}

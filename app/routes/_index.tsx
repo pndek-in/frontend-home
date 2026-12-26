@@ -1,14 +1,15 @@
-import { json, redirect } from "@remix-run/node"
+import {
+  data,
+  redirect,
+  useLoaderData,
+  useActionData,
+  useOutletContext
+} from "react-router"
 import type {
   ActionFunctionArgs,
   MetaFunction,
   LoaderFunctionArgs
-} from "@remix-run/node"
-import {
-  useLoaderData,
-  useActionData,
-  useOutletContext
-} from "@remix-run/react"
+} from "react-router"
 import { useTranslation } from "react-i18next"
 
 import { isUrlValid } from "~/utils/helpers"
@@ -82,20 +83,20 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     }
   }
 
-  return json({ isSuccess }, { headers })
+  return data({ isSuccess }, { headers })
 }
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const googleClientId = process.env.GOOGLE_CLIENT_ID
   const linkData = (await unclaimedLink.parse(request.headers.get("Cookie"))) || {}
 
-  let stats = { totalLinks: 0, totalClicks: 0, totalUsers: 0 }
+  let stats = { totalUser: 0, totalLink: 0, totalClick: 0 }
   try {
     const response = await getHomeStats()
-    stats = response.data || stats
+    stats = response.data
   } catch {}
 
-  return json({ googleClientId, stats, linkData })
+  return { googleClientId, stats, linkData }
 }
 
 export default function Index() {
