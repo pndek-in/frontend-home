@@ -3,7 +3,7 @@ import { randomize } from "string-randomify"
 import { WebServiceClient } from "@maxmind/geoip2-node"
 import { isbot } from "isbot"
 import { Link, Click } from "../models/index.server"
-import { STATUS, PATH } from "../constants/status"
+import { STATUS } from "../constants/status"
 import { PATH as UNAUTHORIZED_PATHS } from "../constants/path"
 import {
   convertToUnixTimestamp,
