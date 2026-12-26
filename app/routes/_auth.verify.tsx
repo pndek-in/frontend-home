@@ -1,6 +1,6 @@
-import { json, redirect } from "@remix-run/node"
-import type { LoaderFunctionArgs, MetaFunction } from "@remix-run/node"
-import { useLoaderData } from "@remix-run/react"
+import { data, redirect } from "react-router"
+import type { LoaderFunctionArgs, MetaFunction } from "react-router"
+import { useLoaderData } from "react-router"
 import { useTranslation } from "react-i18next"
 import { useState, useEffect } from "react"
 
@@ -8,7 +8,7 @@ import { userState } from "~/services/cookies.server"
 import { verifyEmail } from "~/server/services/auth.server"
 
 export const handle = {
-  i18n: ["meta"]
+  i18n: ["meta", "auth"]
 }
 
 export const meta: MetaFunction = () => {
@@ -20,9 +20,9 @@ export const meta: MetaFunction = () => {
   ]
 }
 
-export async function loader({ request }: LoaderFunctionArgs) {
+export async function loader({ url }: LoaderFunctionArgs) {
   const headers = new Headers()
-  const { searchParams } = new URL(request.url)
+  const { searchParams } = url
   const verifyToken = searchParams.get("t")
 
   if (!verifyToken) return redirect("/404", { headers })
@@ -40,7 +40,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
     await userState.serialize({ token: "" }, { path: "/" })
   )
 
-  return json({ isVerificationSuccess }, { headers })
+  return data({ isVerificationSuccess }, { headers })
 }
 
 export default function Index() {

@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./alert.css";
 
 export type AlertTone = "info" | "success" | "warning" | "danger";
 

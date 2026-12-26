@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { useOutletContext } from "@remix-run/react"
+import { useOutletContext } from "react-router"
 import { useTranslation } from "react-i18next"
 
 import { Card } from "~/components/ui/card"

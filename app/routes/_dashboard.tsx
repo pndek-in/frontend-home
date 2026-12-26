@@ -1,6 +1,6 @@
-import { json, redirect } from "@remix-run/node"
-import type { LoaderFunctionArgs } from "@remix-run/node"
-import { Outlet, useLoaderData, useLocation } from "@remix-run/react"
+import { redirect } from "react-router"
+import type { LoaderFunctionArgs } from "react-router"
+import { Outlet, useLoaderData, useLocation } from "react-router"
 import { useTranslation } from "react-i18next"
 import { Icon } from "@iconify-icon/react"
 
@@ -20,7 +20,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     return redirect("/login")
   }
 
-  return json({ user })
+  return { user }
 }
 
 export default function Index() {

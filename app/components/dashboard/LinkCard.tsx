@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { useState, useCallback } from "react"
-import { Form, useOutletContext } from "@remix-run/react"
+import { Form, useOutletContext } from "react-router"
 import { Icon } from "@iconify-icon/react"
 import dayjs from "dayjs"
 import "dayjs/locale/id.js"

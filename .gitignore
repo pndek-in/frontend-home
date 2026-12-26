@@ -84,10 +84,9 @@ web_modules/
 .cache
 .parcel-cache
 
-# Remix cli cache
-/.cache
+# React Router generated types and build output
+/.react-router
 /build
-/public/build
 
 # Next.js build output
 .next

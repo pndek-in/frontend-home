@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./dialog.css";
 
 export interface DialogProps {
   open: boolean;

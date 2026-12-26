@@ -1,12 +1,15 @@
-import { json } from "@remix-run/node"
-import type { LoaderFunctionArgs } from "@remix-run/node"
-import { Outlet, useLoaderData } from "@remix-run/react"
+import type { LoaderFunctionArgs } from "react-router"
+import { Outlet, useLoaderData } from "react-router"
 import { useTranslation } from "react-i18next"
 
-export const loader = async ({ request }: LoaderFunctionArgs) => {
-  const isServerError = request.url.includes("link-server-error")
+export const handle = {
+  i18n: ["error"]
+}
 
-  return json({ isServerError })
+export const loader = async ({ url }: LoaderFunctionArgs) => {
+  const isServerError = url.pathname.includes("link-server-error")
+
+  return { isServerError }
 }
 
 export default function ErrorRedirect() {

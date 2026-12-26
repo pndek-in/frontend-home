@@ -1,38 +1,33 @@
-# Welcome to Remix!
+# pndek.in
 
-- [Remix Docs](https://remix.run/docs)
+URL shortener web app, built with [React Router](https://reactrouter.com) in framework mode.
+
+Requires Node.js 22.22 or newer.
 
 ## Development
 
-From your terminal:
+Put the environment variables in `.env`, then:
 
 ```sh
-yarn run dev
+npm install
+npm run dev
 ```
 
-This starts your app in development mode, rebuilding assets on file changes.
+The app runs on http://localhost:8081 and reloads on file changes.
 
 ## Deployment
 
-First, build your app for production:
-
 ```sh
-yarn run build
+npm run build
+npm start
 ```
 
-Then run the app in production mode:
+`npm start` reads its configuration from the environment. Use `npm run startlocal` to load `.env` instead.
 
-```sh
-yarn start
-```
+Deploy these together, and start the server from the project root:
 
-Now you'll need to pick a host to deploy it to.
+- `build/client/` and `build/server/`
+- `public/` (the server reads translations from `public/locales`)
+- `package.json` and the installed `node_modules`
 
-### DIY
-
-If you're familiar with deploying node applications, the built-in Remix app server is production-ready.
-
-Make sure to deploy the output of `remix build`
-
-- `build/`
-- `public/build/`
+If you serve the app from a domain other than `pndek.in`, add it to `allowedActionOrigins` in `react-router.config.ts`, or form submissions will be rejected.

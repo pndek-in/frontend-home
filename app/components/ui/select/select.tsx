@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./select.css";
 
 export type SelectOption = string | { value: string; label: string };
 export type SelectSize = "sm" | "md" | "lg";

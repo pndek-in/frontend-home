@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./stat.css";
 
 export type StatDeltaTone = "positive" | "negative" | "neutral";
 export type StatSize = "sm" | "md";

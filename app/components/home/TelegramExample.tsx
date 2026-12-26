@@ -97,7 +97,7 @@ export default function TelegramExample() {
               </div>
             </div>
             <div
-              style={{ backgroundImage: `url(${PhoneFrame})` }}
+              style={{ backgroundImage: `url("${PhoneFrame}")` }}
               className="relative bg-contain bg-no-repeat bg-left w-[300px] h-[600px] sm:w-[384px] sm:h-[778px]"
             >
               {bubblesData.map((bubble) => (

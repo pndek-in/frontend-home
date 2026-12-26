@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { Icon } from "@iconify-icon/react"
-import { Form, useLocation } from "@remix-run/react"
+import { Form, useLocation } from "react-router"
 import { useTranslation } from "react-i18next"
 import dayjs from "dayjs"
 

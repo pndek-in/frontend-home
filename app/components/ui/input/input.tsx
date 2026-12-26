@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./input.css";
 
 export type InputSize = "sm" | "md" | "lg";
 

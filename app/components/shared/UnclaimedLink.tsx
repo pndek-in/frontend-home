@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next"
-import { Form } from "@remix-run/react"
+import { Form } from "react-router"
 import { toast } from "react-toastify"
 import { Icon } from "@iconify-icon/react"
 

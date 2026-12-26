@@ -1,4 +1,4 @@
-import type { MetaFunction } from "@remix-run/node"
+import type { MetaFunction } from "react-router"
 import { useTranslation } from "react-i18next"
 
 import { AuthForm } from "~/components/shared"

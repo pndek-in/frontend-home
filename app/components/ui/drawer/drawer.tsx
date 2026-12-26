@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./drawer.css";
 
 export type DrawerSide = "right" | "left" | "bottom";
 

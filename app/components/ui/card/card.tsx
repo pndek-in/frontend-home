@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./card.css";
 
 export type CardElevation = "flat" | "raised" | "floating";
 

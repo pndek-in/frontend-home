@@ -1,5 +1,4 @@
-import { json } from "@remix-run/node"
-import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node"
+import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router"
 import { isUrlValid } from "~/utils/helpers"
 import { createLinkWithoutAuth } from "~/server/services/link.server"
 import { checkRateLimit, getClientIp } from "~/server/services/rateLimit.server"
@@ -24,7 +23,7 @@ const corsHeaders = (request: Request): Record<string, string> => {
 }
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  return json(
+  return Response.json(
     { message: "Method not allowed" },
     { status: 405, headers: corsHeaders(request) }
   )
@@ -38,7 +37,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   }
 
   if (request.method !== "POST") {
-    return json({ message: "Method not allowed" }, { status: 405, headers })
+    return Response.json({ message: "Method not allowed" }, { status: 405, headers })
   }
 
   const ip = getClientIp(request)
@@ -48,7 +47,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     RATE_WINDOW_SECONDS
   )
   if (!allowed) {
-    return json(
+    return Response.json(
       { message: "Too many requests, please try again later" },
       { status: 429, headers: { ...headers, "Retry-After": String(retryAfter) } }
     )
@@ -58,15 +57,15 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   try {
     body = await request.json()
   } catch {
-    return json({ message: "Invalid JSON body" }, { status: 400, headers })
+    return Response.json({ message: "Invalid JSON body" }, { status: 400, headers })
   }
 
   const url = typeof body?.url === "string" ? body.url.trim() : ""
   if (!url) {
-    return json({ message: "Link is required!" }, { status: 400, headers })
+    return Response.json({ message: "Link is required!" }, { status: 400, headers })
   }
   if (!isUrlValid(url)) {
-    return json({ message: "Link is not valid!" }, { status: 400, headers })
+    return Response.json({ message: "Link is not valid!" }, { status: 400, headers })
   }
 
   const source = new URL(request.url).searchParams.get("source") || "extension"
@@ -81,8 +80,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       },
       source
     )
-    return json(response, { status: 201, headers })
+    return Response.json(response, { status: 201, headers })
   } catch (err: any) {
-    return json({ message: err.message }, { status: err.status || 500, headers })
+    return Response.json({ message: err.message }, { status: err.status || 500, headers })
   }
 }

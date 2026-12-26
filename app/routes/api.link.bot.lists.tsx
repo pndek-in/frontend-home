@@ -1,5 +1,4 @@
-import { json } from "@remix-run/node"
-import type { LoaderFunctionArgs } from "@remix-run/node"
+import type { LoaderFunctionArgs } from "react-router"
 import { authenticateBot } from "~/server/auth/authenticate.server"
 import { getLinkList } from "~/server/services/link.server"
 
@@ -11,8 +10,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   try {
     const userData = await authenticateBot(token)
     const links = await getLinkList(userData.userId, status)
-    return json({ message: "Links is successfully retrieved", data: links }, { status: 200 })
+    return Response.json({ message: "Links is successfully retrieved", data: links }, { status: 200 })
   } catch (err: any) {
-    return json({ message: err.message }, { status: err.status || 500 })
+    return Response.json({ message: err.message }, { status: err.status || 500 })
   }
 }

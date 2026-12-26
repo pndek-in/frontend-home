@@ -1,4 +1,4 @@
-import { useNavigation } from "@remix-run/react"
+import { useNavigation } from "react-router"
 import LoadingBar from "react-top-loading-bar"
 import { useEffect, useState } from "react"
 

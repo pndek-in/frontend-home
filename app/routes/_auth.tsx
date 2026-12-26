@@ -1,8 +1,8 @@
-import { json, redirect } from "@remix-run/node"
-import type { ActionFunctionArgs } from "@remix-run/node"
-import { Outlet } from "@remix-run/react"
+import { redirect } from "react-router"
+import type { ActionFunctionArgs } from "react-router"
+import { Outlet } from "react-router"
 import { useTranslation } from "react-i18next"
-import { useLoaderData, useLocation } from "@remix-run/react"
+import { useLoaderData, useLocation } from "react-router"
 
 import { userState } from "~/services/cookies.server"
 import { GoogleLogin, Divider } from "~/components/shared"
@@ -19,7 +19,7 @@ export async function loader({ request }: ActionFunctionArgs) {
   }
   const googleClientId = process.env.GOOGLE_CLIENT_ID
 
-  return json({ googleClientId })
+  return { googleClientId }
 }
 
 export default function Index() {

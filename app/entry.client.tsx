@@ -1,10 +1,4 @@
-/**
- * By default, Remix will handle hydrating your app on the client for you.
- * You are free to delete this file if you'd like to, but if you ever want it revealed again, you can run `npx remix reveal` ✨
- * For more information, see https://remix.run/file-conventions/entry.client
- */
-
-import { RemixBrowser } from "@remix-run/react"
+import { HydratedRouter } from "react-router/dom"
 import { startTransition, StrictMode } from "react"
 import { hydrateRoot } from "react-dom/client"
 import i18n from "./i18n"
@@ -12,7 +6,25 @@ import i18next from "i18next"
 import { I18nextProvider, initReactI18next } from "react-i18next"
 import LanguageDetector from "i18next-browser-languagedetector"
 import Backend from "i18next-http-backend"
-import { getInitialNamespaces } from "remix-i18next"
+
+declare global {
+  interface Window {
+    __reactRouterRouteModules?: Record<
+      string,
+      { handle?: { i18n?: string | string[] } } | undefined
+    >
+  }
+}
+
+// The namespaces the server-rendered routes declared in `handle.i18n`. They
+// must be loaded before hydration or the markup won't match the server's.
+function getInitialNamespaces(): string[] {
+  const namespaces = Object.values(window.__reactRouterRouteModules ?? {})
+    .flatMap((route) => route?.handle?.i18n)
+    .filter((ns): ns is string => Boolean(ns))
+
+  return [...new Set([i18n.defaultNS, ...namespaces])]
+}
 
 async function hydrate() {
   await i18next
@@ -21,7 +33,6 @@ async function hydrate() {
     .use(Backend) // Setup your backend
     .init({
       ...i18n, // spread the configuration
-      // This function detects the namespaces your routes rendered while SSR use
       ns: getInitialNamespaces(),
       backend: { loadPath: "/locales/{{lng}}/{{ns}}.json" },
       detection: {
@@ -40,7 +51,7 @@ async function hydrate() {
       document,
       <I18nextProvider i18n={i18next}>
         <StrictMode>
-          <RemixBrowser />
+          <HydratedRouter />
         </StrictMode>
       </I18nextProvider>
     )

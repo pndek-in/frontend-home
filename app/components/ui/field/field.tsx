@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./field.css";
 
 export interface FieldProps {
   label?: React.ReactNode;

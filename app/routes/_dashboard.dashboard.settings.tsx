@@ -1,8 +1,8 @@
-import { json } from "@remix-run/node"
-import type { MetaFunction, ActionFunctionArgs } from "@remix-run/node"
+import { data } from "react-router"
+import type { MetaFunction, ActionFunctionArgs } from "react-router"
 import { useTranslation } from "react-i18next"
 import { useState } from "react"
-import { useActionData } from "@remix-run/react"
+import { useActionData } from "react-router"
 
 import { userState, globalToast } from "~/services/cookies.server"
 import { Dashboard } from "~/components"
@@ -55,7 +55,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     )
   }
 
-  return json({ telegramToken, isEmailSent }, { headers })
+  return data({ telegramToken, isEmailSent }, { headers })
 }
 
 export default function DashboardSettings() {

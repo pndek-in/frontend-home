@@ -1,5 +1,4 @@
 import * as React from "react";
-import "./spinner.css";
 
 export type SpinnerSize = "sm" | "md" | "lg";
 export type SpinnerTone = "inherit" | "neutral" | "white";
