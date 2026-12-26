@@ -131,6 +131,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       const linkId = Number(formData.get("linkId"))
       const newStatus = intent === "archive" ? 0 : 1
 
+      await authorizeLink(linkId, userData.userId)
       const response = await updateLinkStatus(linkId, newStatus)
       isSuccessful = true
       headers.append(
