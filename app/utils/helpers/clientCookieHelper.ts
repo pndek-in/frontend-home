@@ -1,7 +1,7 @@
-import { parse, serialize } from "cookie"
+import { parseCookie, stringifySetCookie } from "cookie"
 
 function get(name: string, cookies: string) {
-  const parsedCookies = parse(cookies || "")
+  const parsedCookies = parseCookie(cookies || "")
   return parsedCookies[name]
 }
 
@@ -11,7 +11,9 @@ function stringify(
   options: any = {}
 ) {
   const stringValue = typeof value === "object" ? JSON.stringify(value) : value
-  const cookie = serialize(name, stringValue, {
+  const cookie = stringifySetCookie({
+    name,
+    value: stringValue,
     path: "/",
     httpOnly: true,
     sameSite: "lax",
