@@ -1,4 +1,4 @@
-import { redirect, data, useParams, useLoaderData, Form } from "react-router"
+import { redirect, data, useParams, useLoaderData, useActionData, Form } from "react-router"
 import { useState, useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import type {
@@ -9,6 +9,7 @@ import type {
 import { visitorCookie } from "~/services/cookies.server"
 import { fetchMetadata } from "~/services/preview.server"
 import { Button, Input } from "~/components/shared"
+import { Field } from "~/components/ui/field"
 import { findUniqueLink } from "~/server/services/link.server"
 
 export const handle = {
@@ -105,6 +106,11 @@ export const action = async ({ request, url }: ActionFunctionArgs) => {
 
     return redirect(response.data.url!, { headers })
   } catch (err: any) {
+    // A wrong or missing code can be corrected in the form
+    if (err.status === 400) {
+      return data({ isCodeInvalid: true }, { status: 400, headers })
+    }
+
     throw new Response("", {
       status: err.status || 500,
       statusText: err.message,
@@ -168,6 +174,7 @@ export default function Redirect() {
   const params = useParams()
   const unique = params.path
   const { response } = useLoaderData<typeof loader>()
+  const isCodeInvalid = useActionData<typeof action>()?.isCodeInvalid
 
   const COUNTDOWN = 5
   const [countdown, setCountdown] = useState(COUNTDOWN)
@@ -190,7 +197,7 @@ export default function Redirect() {
 
   if (response.hasSecretCode) {
     return (
-      <div className="min-h-[calc(100vh-64px-60px)] flex justify-center items-center">
+      <main className="min-h-[calc(100vh-64px-60px)] flex justify-center items-center">
         <div className=" max-w-96 mx-auto p-4">
           <h1 className="text-2xl font-bold mb-4">
             {t("secret-code-required")}
@@ -201,45 +208,48 @@ export default function Redirect() {
             action={`/${unique}`}
             className=" flex w-full flex-col"
           >
-            <div className="w-full flex">
-              <Input
-                placeholder={t("secret-code-placeholder", { ns: "common" })}
-                name="secretCode"
-                type="password"
-                variant="group"
-                className="h-full"
-              />
-              <Button type="submit" isGroup>
-                {t("unlock-link", { ns: "common" })}
-              </Button>
-            </div>
+            <Field error={isCodeInvalid && t("secret-code-invalid")}>
+              <div className="w-full flex">
+                <Input
+                  aria-label={t("secret-code-placeholder", { ns: "common" })}
+                  isError={isCodeInvalid}
+                  autoComplete="off"
+                  required
+                  placeholder={t("secret-code-placeholder", { ns: "common" })}
+                  name="secretCode"
+                  type="password"
+                  variant="group"
+                />
+                <Button type="submit" isGroup>
+                  {t("unlock-link", { ns: "common" })}
+                </Button>
+              </div>
+            </Field>
           </Form>
         </div>
-      </div>
+      </main>
     )
   }
 
   return (
-    <div className="min-h-[calc(100vh-64px-60px)] flex justify-center items-center">
+    <main className="min-h-[calc(100vh-64px-60px)] flex justify-center items-center">
       <div className="max-w-96 mx-auto p-4 text-center">
         <p className="mb-4 text-lg">
-          Redirecting to:{" "}
+          {t("redirecting")}:{" "}
           <a
             href={response.url ?? undefined}
-            className="font-semibold text-blue-600 hover:underline cursor-pointer"
+            className="break-all font-semibold text-brand-text hover:underline"
           >
             {response.url}
           </a>
         </p>
         <p className="text-lg font-bold mb-3">
-          Redirecting in {countdown} second{countdown !== 1 ? "s" : ""}...
+          {t("redirect-countdown", { seconds: countdown })}
         </p>
         {redirectFailed && (
-          <p className="text-gray-500">
-            If you are not redirected automatically, please click the link above.
-          </p>
+          <p className="text-fg-muted">{t("redirect-failed")}</p>
         )}
       </div>
-    </div>
+    </main>
   )
 }

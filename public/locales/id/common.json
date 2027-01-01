@@ -26,5 +26,6 @@
   "show-password": "Tampilkan kata sandi",
   "copy": "Salin",
   "qr-code": "Kode QR",
-  "download": "Unduh"
+  "download": "Unduh",
+  "secret-code-invalid": "Kode salah. Periksa kembali lalu coba lagi."
 }

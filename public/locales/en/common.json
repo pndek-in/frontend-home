@@ -26,5 +26,6 @@
   "show-password": "Show password",
   "copy": "Copy",
   "qr-code": "QR code",
-  "download": "Download"
+  "download": "Download",
+  "secret-code-invalid": "That code is not correct. Check it and try again."
 }
