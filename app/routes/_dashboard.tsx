@@ -59,6 +59,7 @@ export default function Index() {
               <Link
                 key={i}
                 to={menu.url}
+                aria-current={active ? "page" : undefined}
                 className={`group flex items-center gap-3 rounded-control px-3 py-2.5 text-sm font-semibold transition-colors ${
                   active
                     ? "bg-brand-subtle text-brand-text"
@@ -81,14 +82,15 @@ export default function Index() {
       {/* Content */}
       <div className="h-min w-full min-w-0">
         {/* Mobile nav */}
-        <nav className="mb-4 flex gap-2 overflow-x-auto rounded-card border border-line bg-surface p-2 shadow-token sm:hidden">
+        <nav className="mb-4 flex gap-1 overflow-x-auto rounded-card border border-line bg-surface p-2 shadow-token sm:hidden">
           {dashboardMenu.map((menu, i) => {
             const active = isActive(menu.url)
             return (
               <Link
                 key={i}
                 to={menu.url}
-                className={`flex shrink-0 items-center gap-2 rounded-control px-3 py-2 text-sm font-semibold transition-colors ${
+                aria-current={active ? "page" : undefined}
+                className={`flex flex-auto shrink-0 items-center justify-center gap-1.5 rounded-control px-2 py-3 text-sm font-semibold transition-colors ${
                   active
                     ? "bg-brand-subtle text-brand-text"
                     : "text-fg-muted hover:text-fg"

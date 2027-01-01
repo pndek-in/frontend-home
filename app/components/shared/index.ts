@@ -1,6 +1,7 @@
 import Article from "./Article"
 import AuthForm from "./AuthForm"
 import Button from "./Button"
+import ButtonLink from "./ButtonLink"
 import CalendarRangePicker from "./CalendarRangePicker"
 import CalendarTimePicker from "./CalendarTimePicker"
 import Counter from "./Counter"
@@ -20,6 +21,7 @@ export {
   Article,
   AuthForm,
   Button,
+  ButtonLink,
   Counter,
   CalendarRangePicker,
   CalendarTimePicker,

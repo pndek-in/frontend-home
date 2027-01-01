@@ -4,11 +4,12 @@ import { Form, useLocation } from "react-router"
 import { useTranslation } from "react-i18next"
 import dayjs from "dayjs"
 
-import { Button, Link } from "~/components/shared"
+import { Button, ButtonLink, Link } from "~/components/shared"
+import { Drawer as JLDrawer } from "~/components/ui/drawer"
+import { IconButton } from "~/components/ui/icon-button"
 import LanguageSelect from "~/components/navbar/LanguageSelect"
+import Logo from "~/components/navbar/Logo"
 import { dashboardMenu, footerMenu } from "~/utils/constants"
-import ImageLogo from "~/assets/logo.svg"
-import ImageLogoInverted from "~/assets/logo-inverted.svg"
 
 type DrawerProps = {
   isLoggedIn: boolean
@@ -27,97 +28,74 @@ export default function Drawer({ isLoggedIn, homeLink }: DrawerProps) {
   }, [location]) // Dependency array includes location
 
   return (
-    <div>
-      <Button isFit onClick={() => setIsOpen(!isOpen)}>
-        <Icon icon={isOpen ? "line-md:align-left" : "line-md:align-justify"} />
-      </Button>
-
-      <div
-        className={`fixed top-0 left-0 z-50 w-64 h-full bg-surface border-r border-line shadow-token-lg transition-transform transform ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+    <>
+      <IconButton
+        variant="secondary"
+        size="lg"
+        aria-label={t("menu")}
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen(true)}
       >
-        <div className="p-4">
-          <div className=" mb-4">
-            <Link to={homeLink}>
-              <img
-                src={ImageLogo}
-                className="block dark:hidden h-8 w-auto"
-                title="pndek.in"
-              />
-              <img
-                src={ImageLogoInverted}
-                className="hidden dark:block h-8 w-auto"
-                title="pndek.in"
-              />
-            </Link>
-          </div>
-          <LanguageSelect isBlock className=" my-4 w-full" />
-          {isLoggedIn ? (
-            <>
-              <hr className=" border-line" />
-              <ul className=" space-y-4 my-4">
-                {dashboardMenu.map((menu, i) => (
-                  <li
-                    key={i}
-                    className="flex items-center justify-center space-x-2"
-                  >
-                    <Icon icon={menu.icon} />
-                    <Link to={menu.url} className=" font-semibold">
-                      <span>{t(menu.name)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <hr className=" border-line" />
-            </>
-          ) : (
-            <div className=" flex flex-col space-y-4">
-              <Link to="/login">
-                <Button isBlock>{t("login")}</Button>
-              </Link>
-              <Link to="/register">
-                <Button isBlock>{t("register")}</Button>
-              </Link>
-            </div>
-          )}
-          <ul className=" space-y-4 mt-4">
-            {footerMenu.map((link, i) => (
-              <li key={i} className="flex flex-col text-center">
-                <Link to={link.url} key={link.name}>
-                  {t(link.name)} {link.name === "about" && " pndek.in"}
+        <Icon icon="mdi:menu" className="text-xl" />
+      </IconButton>
+
+      <JLDrawer
+        open={isOpen}
+        onClose={() => setIsOpen(false)}
+        side="left"
+        size={288}
+        title={
+          <Link to={homeLink}>
+            <Logo />
+          </Link>
+        }
+      >
+        <LanguageSelect isBlock className="mb-4 w-full" />
+        {isLoggedIn ? (
+          <ul className="border-y border-line py-2">
+            {dashboardMenu.map((menu) => (
+              <li key={menu.name}>
+                <Link to={menu.url} className="flex items-center gap-3 py-3">
+                  <Icon icon={menu.icon} className="text-xl" />
+                  {t(menu.name)}
                 </Link>
               </li>
             ))}
           </ul>
-          <p className=" mt-4 font-medium text-sm text-center">
-            © {currentYear}{" "}
-            <Link to="https://pndek.in/jalu" target="_blank">
-              Jalu Wibowo Aji
-            </Link>
-          </p>
+        ) : (
+          <div className="flex flex-col gap-3">
+            <ButtonLink to="/login" variant="secondary" isBlock>
+              {t("login")}
+            </ButtonLink>
+            <ButtonLink to="/register" isBlock>
+              {t("register")}
+            </ButtonLink>
+          </div>
+        )}
+        <ul className="py-2">
+          {footerMenu.map((link) => (
+            <li key={link.name}>
+              <Link to={link.url} className="block py-3">
+                {t(link.name)} {link.name === "about" && " pndek.in"}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-          {isLoggedIn && (
-            <Form
-              id="logout-form"
-              method="post"
-              action="/auth/logout"
-              className="mt-4"
-            >
-              <Button type="submit" variant="danger" isBlock>
-                {t("logout")}
-              </Button>
-            </Form>
-          )}
-        </div>
-      </div>
-
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs"
-          onClick={() => setIsOpen(false)}
-        ></div>
-      )}
-    </div>
+        {isLoggedIn && (
+          <Form id="logout-form" method="post" action="/auth/logout">
+            <Button type="submit" variant="danger" isBlock>
+              {t("logout")}
+            </Button>
+          </Form>
+        )}
+        <p className="mt-4 text-sm font-medium text-fg-muted">
+          © {currentYear}{" "}
+          <Link to="https://pndek.in/jalu" target="_blank">
+            Jalu Wibowo Aji
+          </Link>
+        </p>
+      </JLDrawer>
+    </>
   )
 }
