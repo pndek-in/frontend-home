@@ -4,7 +4,6 @@ import { Form, useOutletContext } from "react-router"
 import { Icon } from "@iconify-icon/react"
 import dayjs from "dayjs"
 import "dayjs/locale/id.js"
-import { toast } from "react-toastify"
 
 import { QRButton, ShareButton, Link } from "~/components/shared"
 import { Card } from "~/components/ui/card"
@@ -13,6 +12,7 @@ import { Tooltip } from "~/components/ui/tooltip"
 import { IconButton } from "~/components/ui/icon-button"
 import EditLinkModal from "./EditLinkModal"
 import { numberHelper, dateHelper } from "~/utils/helpers"
+import useCopy from "~/utils/useCopy"
 
 type LinkCardProps = {
   actionData?: { success: boolean }
@@ -44,14 +44,8 @@ export default function LinkCard({ data, actionData }: LinkCardProps) {
     !!data.expiredAt &&
     dayjs().isAfter(dateHelper.unixTimestampToDate(data.expiredAt))
 
-  const copyText = () => {
-    navigator.clipboard.writeText(`pndek.in/${data.path}`)
-    toast.success(t("copied"), {
-      toastId: "copy-to-clipboard",
-      position: "top-center",
-      autoClose: 1000
-    })
-  }
+  const copy = useCopy()
+  const copyText = () => copy(`pndek.in/${data.path}`)
 
   const [isModalVisible, setIsModalVisible] = useState(false)
   const closeModal = useCallback(() => {
@@ -59,7 +53,7 @@ export default function LinkCard({ data, actionData }: LinkCardProps) {
   }, [])
 
   return (
-    <Card elevation="raised" className="h-min w-full overflow-visible!">
+    <Card elevation="raised" className="h-min w-full">
       <Card.Body className="space-y-3">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
@@ -144,6 +138,14 @@ export default function LinkCard({ data, actionData }: LinkCardProps) {
         <div className="flex items-center gap-1">
           {data.status === 1 && (
             <>
+              <Tooltip content={t("copy", { ns: "common" })}>
+                <IconButton
+                  aria-label={t("copy", { ns: "common" })}
+                  onClick={copyText}
+                >
+                  <Icon icon="mdi:content-copy" />
+                </IconButton>
+              </Tooltip>
               <Tooltip
                 content={
                   context.user?.isVerified

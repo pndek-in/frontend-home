@@ -29,6 +29,7 @@
   "close": "Close",
   "copy": "Copy",
   "copied": "Copied to clipboard",
+  "copy-failed": "Couldn't copy. Please copy it by hand.",
   "share": "Share",
   "share-to": "Share to {{name}}",
   "qr-code": "QR code",

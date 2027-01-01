@@ -1,11 +1,11 @@
 import { Form, useOutletContext } from "react-router"
 import { useTranslation } from "react-i18next"
 import { Icon } from "@iconify-icon/react"
-import { toast } from "react-toastify"
 
 import { Button } from "~/components/shared"
 import { Tooltip } from "~/components/ui/tooltip"
 import { IconButton } from "~/components/ui/icon-button"
+import useCopy from "~/utils/useCopy"
 
 type TelegramSettingProps = {
   token?: string
@@ -16,14 +16,7 @@ export default function TelegramSetting({ token }: TelegramSettingProps) {
   const { t } = useTranslation("dashboard")
   const isVerified = context.user?.isVerified
 
-  const copyToken = () => {
-    navigator.clipboard.writeText(token || "")
-    toast.success(t("copied"), {
-      toastId: "copy-to-clipboard",
-      position: "top-center",
-      autoClose: 1000
-    })
-  }
+  const copy = useCopy()
 
   const GenerateButton = (
     <Form method="post" action="/dashboard/settings">
@@ -52,9 +45,9 @@ export default function TelegramSetting({ token }: TelegramSettingProps) {
             <Tooltip content={t("copy", { ns: "common" })}>
               <IconButton
                 aria-label={t("copy", { ns: "common" })}
-                onClick={copyToken}
+                onClick={() => copy(token)}
               >
-                <Icon icon="line-md:clipboard" />
+                <Icon icon="mdi:content-copy" />
               </IconButton>
             </Tooltip>
           </div>

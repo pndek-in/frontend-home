@@ -1,12 +1,10 @@
 import { useTranslation } from "react-i18next"
 import { Form } from "react-router"
-import { toast } from "react-toastify"
-import { Icon } from "@iconify-icon/react"
 
 import { Button, ShareButton, QRButton } from "~/components/shared"
 import { Card } from "~/components/ui/card"
 import { Badge } from "~/components/ui/badge"
-import { Tooltip } from "~/components/ui/tooltip"
+import useCopy from "~/utils/useCopy"
 
 type UnclaimedLinkProps = {
   linkData: {
@@ -19,33 +17,24 @@ type UnclaimedLinkProps = {
 export default function UnclaimedLink({ linkData }: UnclaimedLinkProps) {
   const { t } = useTranslation("common")
 
-  const copyText = (path: string) => {
-    navigator.clipboard.writeText(`pndek.in/${path}`)
-    toast.success(t("copied"), {
-      toastId: "copy-to-clipboard",
-      position: "top-center",
-      autoClose: 1000
-    })
-  }
+  const copy = useCopy()
 
   return (
-    <Card elevation="raised" className="border-brand/40 overflow-visible!">
+    <Card elevation="raised" className="border-brand/40">
       <Card.Body className="space-y-3">
         <div className="flex flex-col gap-1 text-left">
-          <div className="flex items-center gap-2">
-            <h2 className="min-w-0 text-lg font-bold text-fg">
-              <button
-                type="button"
-                title={t("copy")}
-                onClick={() => copyText(linkData.path)}
-                className="break-all text-start hover:underline"
-              >
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+              <h2 className="break-all text-lg font-bold text-fg">
                 pndek.in/{linkData.path}
-              </button>
-            </h2>
-            <Badge color="warning" pill>
-              {t("unclaimed")}
-            </Badge>
+              </h2>
+              <Badge color="warning" pill>
+                {t("unclaimed")}
+              </Badge>
+            </div>
+            <Button onClick={() => copy(`pndek.in/${linkData.path}`)}>
+              {t("copy")}
+            </Button>
           </div>
           <a
             href={linkData.url}
@@ -56,23 +45,26 @@ export default function UnclaimedLink({ linkData }: UnclaimedLinkProps) {
             {linkData.url}
           </a>
         </div>
+        <p className="text-left text-sm text-fg-muted">
+          {t("analytics-claim-first")}
+        </p>
       </Card.Body>
       <Card.Footer className="flex items-center justify-between">
         <div className="flex items-center gap-1">
           <ShareButton path={linkData.path} />
           <QRButton path={linkData.path} />
-          <Tooltip content={t("analytics-claim-first")}>
-            <span className="jl-iconbtn jl-iconbtn--ghost jl-iconbtn--md cursor-help">
-              <Icon icon="mdi:chart-areaspline" className="text-info" />
-            </span>
-          </Tooltip>
         </div>
         <Form
           id="claim-unclaimed-link"
           method="post"
           action="/dashboard/links"
         >
-          <Button type="submit" name="intent" value="claim">
+          <Button
+            type="submit"
+            variant="secondary"
+            name="intent"
+            value="claim"
+          >
             {t("claim")}
           </Button>
         </Form>

@@ -29,6 +29,7 @@
   "close": "Tutup",
   "copy": "Salin",
   "copied": "Sudah disalin!",
+  "copy-failed": "Gagal menyalin. Coba salin manual, ya.",
   "share": "Bagikan",
   "share-to": "Bagikan ke {{name}}",
   "qr-code": "Kode QR",
