@@ -23,5 +23,7 @@
   "redirecting": "Mengalihkan ke",
   "redirect-countdown": "Mengalihkan dalam {{seconds}} detik...",
   "redirect-failed": "Jika anda tidak dialihkan secara otomatis, silakan klik tautan di atas.",
-  "copy": "Salin"
+  "copy": "Salin",
+  "qr-code": "Kode QR",
+  "download": "Unduh"
 }

@@ -17,7 +17,6 @@ import toastStyle from "react-toastify/dist/ReactToastify.css?url"
 
 import ui from "~/styles/ui.css?url"
 import styles from "~/styles/tailwind.css?url"
-import antd from "~/styles/antd.css?url"
 import { Theme } from "~/types/theme"
 import { getThemeFromCookies } from "~/services/theme.server"
 import { userState, globalToast } from "~/services/cookies.server"
@@ -61,12 +60,7 @@ export const links: LinksFunction = () => [
   },
   { rel: "stylesheet", href: ui },
   { rel: "stylesheet", href: styles },
-  { rel: "stylesheet", href: antd },
-  { rel: "stylesheet", href: toastStyle },
-  {
-    rel: "stylesheet",
-    href: "/antd.css"
-  }
+  { rel: "stylesheet", href: toastStyle }
 ]
 
 export function ErrorBoundary() {
