@@ -6,5 +6,7 @@
   "link-server-error": "Server Error",
   "err-link-server-error": "This error is caused by a server error.",
   "try-again": "Please try again with a valid link or contact the person who sent you the link.",
-  "try-again-later": "Please try again later."
+  "try-again-later": "Please try again later.",
+  "page-not-found": "Page not found",
+  "back-to-home": "Back to home"
 }

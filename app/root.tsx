@@ -8,6 +8,7 @@ import {
   useLoaderData,
   isRouteErrorResponse,
   useRouteError,
+  useRouteLoaderData,
   useMatches
 } from "react-router"
 import { useMemo, useState, useEffect } from "react"
@@ -22,6 +23,7 @@ import { getThemeFromCookies } from "~/services/theme.server"
 import { userState, globalToast } from "~/services/cookies.server"
 import { getLocale, i18nextMiddleware } from "~/middleware/i18next.server"
 import { Footer, Navbar, Loading } from "~/components"
+import { ButtonLink } from "~/components/shared"
 
 type ToastData = {
   content?: string
@@ -65,51 +67,49 @@ export const links: LinksFunction = () => [
 
 export function ErrorBoundary() {
   const error = useRouteError()
+  const { t } = useTranslation("error")
+  // Missing when the root loader itself failed
+  const rootData = useRouteLoaderData<typeof loader>("root")
+  const theme = (rootData?.theme ?? Theme.Light) as Theme
+
+  const isResponse = isRouteErrorResponse(error)
+  const status = isResponse ? error.status : 500
+  const message =
+    status === 404
+      ? t("page-not-found")
+      : isResponse && error.statusText
+        ? error.statusText
+        : error instanceof Error
+          ? error.message
+          : "Internal Server Error"
+
   return (
-    <html>
+    <html lang={rootData?.locale} className={theme} data-theme={theme}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{`${status} | pndek.in`}</title>
         <Meta />
         <Links />
       </head>
       <body className="bg-app text-fg font-sans">
         <Navbar
-          theme={"light" as Theme.Light}
+          theme={theme}
           onThemeChanged={() => {}}
           isLoggedIn={false}
           pathname="/"
           isError
         />
 
-        <div className=" min-h-[calc(100vh-64px-60px)] flex items-center justify-center">
-          <div className=" text-center">
-            {isRouteErrorResponse(error) ? (
-              <>
-                <h1 className=" font-extrabold text-7xl md:text-9xl mb-10">
-                  Oops...
-                </h1>
-                <h3 className=" font-semibold text-xl md:text-4xl">
-                  Err{error.status} - {error.statusText}
-                </h3>
-              </>
-            ) : error instanceof Error ? (
-              <>
-                <h1 className=" font-extrabold text-7xl md:text-9xl">500</h1>
-                <h3 className=" font-semibold text-xl md:text-4xl">
-                  {error.message}
-                </h3>
-              </>
-            ) : (
-              <>
-                <h1 className=" font-extrabold text-7xl md:text-9xl">500</h1>
-                <h3 className=" font-semibold text-xl md:text-4xl">
-                  Internal Server Error
-                </h3>
-              </>
-            )}
+        <main className="min-h-[calc(100vh-64px-60px)] flex items-center justify-center p-4">
+          <div className="text-center">
+            <h1 className="font-extrabold text-7xl md:text-8xl">{status}</h1>
+            <p className="mt-4 mb-8 font-semibold text-xl md:text-2xl">
+              {message}
+            </p>
+            <ButtonLink to="/">{t("back-to-home")}</ButtonLink>
           </div>
-        </div>
+        </main>
         <Footer />
       </body>
     </html>
@@ -151,7 +151,7 @@ export default function App() {
       toast[toastData.type || "success"](toastData.content, {
         toastId: "success-toast",
         position: "top-center",
-        autoClose: 1000
+        autoClose: toastData.type === "error" ? 5000 : 2000
       })
     }
   }, [toastData])
@@ -212,7 +212,7 @@ export default function App() {
         />
         <Loading />
         <Outlet context={context} />
-        <ToastContainer />
+        <ToastContainer theme={currentTheme} />
         <Footer />
         <ScrollRestoration />
         <Scripts />

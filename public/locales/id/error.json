@@ -6,5 +6,7 @@
   "link-server-error": "Kesalahan server",
   "err-link-server-error": "Kesalahan ini disebabkan oleh kesalahan server.",
   "try-again": "Silakan coba lagi dengan tautan yang valid atau hubungi orang yang mengirimkan tautan tersebut.",
-  "try-again-later": " Silakan coba lagi nanti."
+  "try-again-later": " Silakan coba lagi nanti.",
+  "page-not-found": "Halaman tidak ditemukan",
+  "back-to-home": "Kembali ke beranda"
 }
