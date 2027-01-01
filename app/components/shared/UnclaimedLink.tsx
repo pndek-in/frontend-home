@@ -37,7 +37,7 @@ export default function UnclaimedLink({ linkData }: UnclaimedLinkProps) {
               onClick={() => copyText(linkData.path)}
               className="group min-w-0 text-start"
             >
-              <h2 className="break-all text-lg font-bold text-fg group-hover:text-brand-text">
+              <h2 className="break-all text-lg font-bold text-fg group-hover:underline">
                 pndek.in/{linkData.path}
               </h2>
             </button>

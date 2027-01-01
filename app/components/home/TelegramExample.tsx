@@ -83,16 +83,16 @@ export default function TelegramExample() {
     <div className=" bg-app">
       <div className=" flex flex-col md:flex-row items-center p-5 mx-auto max-w-[900px] w-full py-20 md:py-10 space-x-0 md:space-x-16">
         <div className=" max-w-96">
-          <div className=" bg-linear-to-t/srgb from-[var(--brand-600)] via-[var(--brand-900)] to-[var(--brand-900)] rounded-[60px] md:rounded-[80px] md:w-full w-[calc(100%-10px)]">
+          <div className=" bg-surface-sunken rounded-[60px] md:rounded-[80px] md:w-full w-[calc(100%-10px)]">
             <div className="relative">
-              <div className="absolute bg-[var(--brand-700)] rounded-t-[60px] md:rounded-t-[80px] top-0 w-full flex items-end h-24 md:h-28 px-7 md:px-10 py-3 md:py-4 shadow-md">
+              <div className="absolute bg-surface rounded-t-[60px] md:rounded-t-[80px] top-0 w-full flex items-end h-24 md:h-28 px-7 md:px-10 py-3 md:py-4 shadow-md">
                 <div className=" flex items-center gap-2">
                   <img
                     src={BotLogo}
                     alt="Bot Logo"
                     className=" w-7 h-7 rounded-full border"
                   />
-                  <p className=" font-bold text-white">pndek.in Bot</p>
+                  <p className=" font-bold text-fg">pndek.in Bot</p>
                 </div>
               </div>
             </div>

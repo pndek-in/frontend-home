@@ -41,12 +41,19 @@ export default function DashboardTotalVisitor({
   isVerified
 }: DashboardTotalVisitorProps) {
   // Resolve the themed accent color from CSS tokens so the chart flips with
-  // light/dark. Falls back to JLDS emerald before hydration.
-  const [accent, setAccent] = useState("#10b981")
+  // light/dark, also when the theme is toggled while the chart is shown.
+  const [accent, setAccent] = useState("#111111")
   useEffect(() => {
-    const styles = getComputedStyle(document.documentElement)
-    const value = styles.getPropertyValue("--accent").trim()
-    if (value) setAccent(value)
+    const root = document.documentElement
+    const readAccent = () => {
+      const value = getComputedStyle(root).getPropertyValue("--accent").trim()
+      if (value) setAccent(value)
+    }
+    readAccent()
+
+    const observer = new MutationObserver(readAccent)
+    observer.observe(root, { attributeFilter: ["data-theme"] })
+    return () => observer.disconnect()
   }, [])
 
   const chartData = {

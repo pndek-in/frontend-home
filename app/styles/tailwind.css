@@ -301,6 +301,37 @@
   --shadow-hairline: 0 0 0 1px hsl(0 0% 100% / 0.04);
 }
 
+/* ============================================================
+   pndek.in accent: black in light, white in dark. Kept apart from
+   the JLDS tokens above so syncing those doesn't undo it.
+   Keep --accent a plain hex: the visitor chart appends an alpha to it.
+   ============================================================ */
+:root {
+  --accent:        #111111;
+  --accent-hover:  #333333;
+  --accent-active: #000000;
+  --accent-subtle: #ebebeb;
+  --accent-muted:  #dcdcdc;
+  --accent-ring:   color-mix(in srgb, #111111 65%, transparent);
+  --border-focus:  #111111;
+  --text-brand:    #111111;
+}
+[data-theme="dark"] {
+  --accent:        #f5f5f5;
+  --accent-hover:  #d9d9d9;
+  --accent-active: #bfbfbf;
+  --accent-subtle: #262626;
+  --accent-muted:  #363636;
+  --accent-ring:   color-mix(in srgb, #ffffff 65%, transparent);
+  --border-focus:  #f5f5f5;
+  --text-brand:    #ffffff;
+  --text-on-brand: #111111;
+}
+/* These use --text-on-brand on a fill that isn't the accent, so it stays white. */
+[data-theme="dark"] :is(.jl-btn--danger, .jl-badge--solid:not(.jl-badge--brand), .jl-switch__input:not(:checked) + .jl-switch__track) {
+  --text-on-brand: #ffffff;
+}
+
 /* --- Base resets --- */
 *, *::before, *::after { box-sizing: border-box; }
 body {

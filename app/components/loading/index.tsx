@@ -27,7 +27,7 @@ export default function GlobalLoading() {
 
   return (
     <LoadingBar
-      color="#F11946"
+      color="var(--accent)"
       progress={progress}
       onLoaderFinished={() => setProgress(0)}
     />
