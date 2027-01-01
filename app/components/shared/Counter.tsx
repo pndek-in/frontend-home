@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { useTranslation } from "react-i18next"
 import { round } from "jalutils"
 
 import { numberHelper } from "~/utils/helpers"
@@ -10,6 +11,7 @@ type CounterProps = {
 const DURATION = 1000 // ms it takes to count from 0 to total
 
 const Counter = ({ total }: CounterProps) => {
+  const { i18n } = useTranslation()
   const [count, setCount] = useState(0)
 
   useEffect(() => {
@@ -30,7 +32,7 @@ const Counter = ({ total }: CounterProps) => {
     return () => cancelAnimationFrame(frame)
   }, [total])
 
-  return <>{numberHelper.formatNumber(count)}</>
+  return <>{numberHelper.formatNumber(count, i18n.language)}</>
 }
 
 export default Counter

@@ -105,7 +105,7 @@ export default function LinkCard({ data, actionData }: LinkCardProps) {
           <span className="inline-flex items-center gap-1.5">
             <Icon icon="mdi:cursor-default-click-outline" className="text-base" />
             <span className="font-semibold text-fg">
-              {numberHelper.formatNumber(data.totalClick)}
+              {numberHelper.formatNumber(data.totalClick, i18n.language)}
             </span>{" "}
             {t("clicks")}
           </span>
