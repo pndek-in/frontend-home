@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react"
+import { round } from "jalutils"
+
 import { numberHelper } from "~/utils/helpers"
 
 type CounterProps = {
@@ -20,7 +22,7 @@ const Counter = ({ total }: CounterProps) => {
 
     const animate = () => {
       const progress = Math.min(1, (performance.now() - start) / duration)
-      setCount(Math.round(total * (1 - (1 - progress) ** 4)))
+      setCount(round(total * (1 - (1 - progress) ** 4)))
       if (progress < 1) frame = requestAnimationFrame(animate)
     }
     frame = requestAnimationFrame(animate)
