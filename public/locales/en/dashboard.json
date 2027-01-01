@@ -66,6 +66,7 @@
   "change-secret-code": "Change secret code",
   "hint-change-secret-code": "Leave it blank to keep the current code",
   "no-data": "No visits in this period",
+  "date": "Date",
   "date-range": "Date range",
   "max-range": "Up to {{days}} days at a time",
   "pick-date": "Pick a date",

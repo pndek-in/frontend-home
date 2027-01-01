@@ -44,6 +44,7 @@ export default function Drawer({ isLoggedIn, homeLink }: DrawerProps) {
         onClose={() => setIsOpen(false)}
         side="left"
         size={288}
+        closeLabel={t("close")}
         title={
           <Link to={homeLink}>
             <Logo />

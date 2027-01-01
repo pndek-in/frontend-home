@@ -39,6 +39,7 @@ export default function EditLink({ data, actionData, onClose }: EditLinkProps) {
       onClose={onClose}
       size="md"
       title={t("edit-link")}
+      closeLabel={t("close", { ns: "common" })}
       description={<span className="break-all">{data.url}</span>}
     >
       <Form
@@ -92,10 +93,15 @@ export default function EditLink({ data, actionData, onClose }: EditLinkProps) {
           <Field
             label={t("secret-code")}
             htmlFor={`edit-secret-code-${data.linkId}`}
-            hint={t("hint-change-secret-code")}
+            hint={
+              <span id={`edit-secret-code-hint-${data.linkId}`}>
+                {t("hint-change-secret-code")}
+              </span>
+            }
           >
             <Input
               id={`edit-secret-code-${data.linkId}`}
+              aria-describedby={`edit-secret-code-hint-${data.linkId}`}
               name="secretCode"
               type="password"
               autoComplete="new-password"

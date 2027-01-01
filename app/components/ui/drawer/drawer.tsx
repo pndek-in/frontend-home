@@ -12,6 +12,8 @@ export interface DrawerProps {
   description?: React.ReactNode;
   footer?: React.ReactNode;
   showClose?: boolean;
+  /** Name of the close button for screen readers. */
+  closeLabel?: string;
   className?: string;
   children?: React.ReactNode;
 }
@@ -25,9 +27,11 @@ export function Drawer({
   description,
   footer,
   showClose = true,
+  closeLabel = "Close",
   className = "",
   children,
 }: DrawerProps) {
+  const titleId = React.useId();
   const panelRef = useFocusTrap<HTMLDivElement>(open);
 
   React.useEffect(() => {
@@ -62,17 +66,18 @@ export function Drawer({
         className={["jl-drawer", className].filter(Boolean).join(" ")}
         role="dialog"
         aria-modal="true"
+        aria-labelledby={title ? titleId : undefined}
         tabIndex={-1}
         style={{ "--_size": sizeVar } as React.CSSProperties}
       >
         {(title || showClose) && (
           <div className="jl-drawer__header">
             <div className="jl-drawer__header-text">
-              {title && <div className="jl-drawer__title">{title}</div>}
+              {title && <div id={titleId} className="jl-drawer__title">{title}</div>}
               {description && <div className="jl-drawer__desc">{description}</div>}
             </div>
             {showClose && (
-              <button type="button" className="jl-drawer__close" aria-label="Close" onClick={onClose}>
+              <button type="button" className="jl-drawer__close" aria-label={closeLabel} onClick={onClose}>
                 <svg viewBox="0 0 18 18" width="18" height="18" fill="none" aria-hidden="true">
                   <path d="M5 5l8 8M13 5l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                 </svg>

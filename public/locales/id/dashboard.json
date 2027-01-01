@@ -67,6 +67,7 @@
   "change-secret-code": "Ubah kode rahasia",
   "hint-change-secret-code": "Biarkan kosong untuk tetap memakai kode saat ini",
   "no-data": "Tidak ada kunjungan dalam periode ini",
+  "date": "Tanggal",
   "date-range": "Rentang tanggal",
   "max-range": "Maksimal {{days}} hari sekaligus",
   "pick-date": "Pilih tanggal",

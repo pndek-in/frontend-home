@@ -208,11 +208,20 @@ export default function Redirect() {
             action={`/${unique}`}
             className=" flex w-full flex-col"
           >
-            <Field error={isCodeInvalid && t("secret-code-invalid")}>
+            <Field
+              error={
+                isCodeInvalid && (
+                  <span id="secret-code-error">{t("secret-code-invalid")}</span>
+                )
+              }
+            >
               <div className="w-full flex">
                 <Input
                   aria-label={t("secret-code-placeholder", { ns: "common" })}
                   isError={isCodeInvalid}
+                  aria-describedby={
+                    isCodeInvalid ? "secret-code-error" : undefined
+                  }
                   autoComplete="off"
                   required
                   placeholder={t("secret-code-placeholder", { ns: "common" })}

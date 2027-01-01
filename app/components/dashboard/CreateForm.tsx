@@ -89,11 +89,16 @@ export default function CreateForm({ actionData }: CreateFormProps) {
           <Field
             label={t("secret-code")}
             htmlFor="create-secret-code"
-            hint={t("tooltip-input-url-secret-code")}
+            hint={
+              <span id="create-secret-code-hint">
+                {t("tooltip-input-url-secret-code")}
+              </span>
+            }
             className="sm:col-span-2"
           >
             <Input
               id="create-secret-code"
+              aria-describedby="create-secret-code-hint"
               placeholder={t("placeholder-input-url-secret-code")}
               autoComplete="new-password"
               name="secretCode"
