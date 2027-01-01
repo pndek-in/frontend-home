@@ -24,6 +24,7 @@ import { userState, globalToast } from "~/services/cookies.server"
 import { getLocale, i18nextMiddleware } from "~/middleware/i18next.server"
 import { Footer, Navbar, Loading } from "~/components"
 import { ButtonLink } from "~/components/shared"
+import useServerMessage from "~/utils/useServerMessage"
 
 type ToastData = {
   content?: string
@@ -51,7 +52,7 @@ export const handle = {
   // will need to load. This key can be a single string or an array of strings.
   // TIP: In most cases, you should set this to your defaultNS from your i18n config
   // or if you did not set one, set it to the i18next default namespace "translation"
-  i18n: "common"
+  i18n: ["common", "message"]
 }
 
 export const links: LinksFunction = () => [
@@ -129,6 +130,7 @@ export default function App() {
   }
 
   const { i18n } = useTranslation()
+  const translateMessage = useServerMessage()
   // This effect will change the i18n instance language to the current locale
   // detected by the loader, this way, when we do something to change the
   // language, this locale will change and i18next will load the correct
@@ -148,7 +150,7 @@ export default function App() {
 
   useEffect(() => {
     if (toastData) {
-      toast[toastData.type || "success"](toastData.content, {
+      toast[toastData.type || "success"](translateMessage(toastData.content), {
         toastId: "success-toast",
         position: "top-center",
         autoClose: toastData.type === "error" ? 5000 : 2000

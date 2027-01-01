@@ -17,7 +17,8 @@ export default {
     "meta",
     "privacy",
     "tos",
-    "validation"
+    "validation",
+    "message"
   ],
   // Disabling suspense is recommended
   react: { useSuspense: false }
