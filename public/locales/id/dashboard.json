@@ -58,5 +58,43 @@
   "expired-at": "Kedaluwarsa pada",
   "expires-at": "Kedaluwarsa pada",
   "archive": "Arsipkan",
-  "restore": "Pulihkan"
+  "restore": "Pulihkan",
+  "no-data": "Tidak ada kunjungan dalam periode ini",
+  "date-range": "Rentang tanggal",
+  "max-range": "Maksimal {{days}} hari sekaligus",
+  "date-labels": {
+    "months": [
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober",
+      "November",
+      "Desember"
+    ],
+    "weekdays": [
+      "Min",
+      "Sen",
+      "Sel",
+      "Rab",
+      "Kam",
+      "Jum",
+      "Sab"
+    ],
+    "previousMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan berikutnya",
+    "dateToChange": "Tanggal yang diubah",
+    "start": "Mulai",
+    "end": "Selesai",
+    "day": "Hari",
+    "month": "Bulan",
+    "year": "Tahun",
+    "done": "Selesai",
+    "unavailable": "Tidak tersedia"
+  }
 }

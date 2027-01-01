@@ -56,10 +56,13 @@ export default function AnalyticPage({
       <Stat.Group className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {statsData.counters.map((detail) => (
           <Stat
-            key={detail.title + detail.value}
+            key={detail.title}
             label={t(detail.title)}
             value={
-              <span className={isVerified ? "" : "select-none blur-xs"}>
+              <span
+                aria-hidden={!isVerified}
+                className={isVerified ? "" : "select-none blur-xs"}
+              >
                 <Counter total={isVerified ? detail.value : 0} />
               </span>
             }
@@ -68,7 +71,6 @@ export default function AnalyticPage({
       </Stat.Group>
 
       <TotalVisitor
-        label={t("total-visitor")}
         labels={statsData.chart.labels}
         data={statsData.chart.data}
         title={t("total-visitor")}

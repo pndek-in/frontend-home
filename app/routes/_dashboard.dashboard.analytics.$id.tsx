@@ -56,8 +56,8 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
   const id = Number(params.id)
   const formData = await request.formData()
   const rangeData = formData.getAll("range[]")
-  const startDate = dateHelper.getEnglishDate(rangeData[0] as string)
-  const endDate = dateHelper.getEnglishDate(rangeData[1] as string)
+  const startDate = rangeData[0] as string
+  const endDate = rangeData[1] as string
 
   const startUnix = dateHelper.dateToUnixTimestamp(
     dayjs(`${startDate} 00:00:00`).toDate()

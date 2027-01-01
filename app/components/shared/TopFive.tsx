@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react"
 import { useOutletContext } from "react-router"
 import { useTranslation } from "react-i18next"
 
@@ -19,14 +18,7 @@ export default function DashboardTopFive({
 }: DashboardTopFiveProps) {
   const { t } = useTranslation("dashboard")
   const context = useOutletContext() as any
-  const [isMounted, setIsMounted] = useState(false)
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
-
-  if (!isMounted) {
-    return null
-  }
+  const isVerified = context.user.isVerified
 
   return (
     <Card elevation="raised" className="h-min">
@@ -43,19 +35,27 @@ export default function DashboardTopFive({
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody
+            aria-hidden={!isVerified}
+            className={isVerified ? "" : "select-none blur-xs"}
+          >
+            {labels.length === 0 && (
+              <tr>
+                <td colSpan={2} className="px-3 py-4 text-fg-muted">
+                  {t("no-data")}
+                </td>
+              </tr>
+            )}
             {labels.map((label, index) => (
               <tr
-                key={index}
-                className={`border-b border-line-subtle text-fg transition-colors hover:bg-surface-hover ${
-                  context.user.isVerified ? "" : "select-none blur-xs"
-                }`}
+                key={label}
+                className="border-b border-line-subtle text-fg last:border-b-0"
               >
-                <td className="px-3 py-2 text-left">
-                  {context.user.isVerified ? t(label) : "Lorem Ipsum"}
+                <td className="break-all px-3 py-2 text-left">
+                  {isVerified ? label : "Lorem Ipsum"}
                 </td>
-                <td className="px-3 py-2 text-right font-semibold">
-                  {context.user.isVerified ? data[index] : 0}
+                <td className="px-3 py-2 text-right font-semibold tabular-nums">
+                  {isVerified ? data[index] : 0}
                 </td>
               </tr>
             ))}

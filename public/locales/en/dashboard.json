@@ -58,5 +58,43 @@
   "expired-at": "Expired at",
   "expires-at": "Expires at",
   "archive": "Archive",
-  "restore": "Restore"
+  "restore": "Restore",
+  "no-data": "No visits in this period",
+  "date-range": "Date range",
+  "max-range": "Up to {{days}} days at a time",
+  "date-labels": {
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "weekdays": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "dateToChange": "Date to change",
+    "start": "Start",
+    "end": "End",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "done": "Done",
+    "unavailable": "Not available"
+  }
 }
