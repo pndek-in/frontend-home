@@ -5,7 +5,7 @@ import { gsap } from "gsap/dist/gsap.js"
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger.js"
 import { useTranslation } from "react-i18next"
 
-import { Button, Link } from "~/components/shared"
+import { ButtonLink } from "~/components/shared"
 import PhoneFrame from "~/assets/phone-frame.svg"
 import BotLogo from "~/assets/bot-logo.png"
 
@@ -43,8 +43,10 @@ export default function TelegramExample() {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
-    bubbleRefs.current.forEach((bubble) => {
-      if (bubble) {
+    const media = gsap.matchMedia()
+
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      bubbleRefs.current.forEach((bubble) => {
         const isBot = bubble.getAttribute("data-type") === "bot"
         gsap.fromTo(
           bubble,
@@ -61,8 +63,10 @@ export default function TelegramExample() {
             }
           }
         )
-      }
+      })
     })
+
+    return () => media.revert()
   }, [])
 
   const addToRefs = (el: HTMLElement | null) => {
@@ -119,9 +123,14 @@ export default function TelegramExample() {
             {t("bot-preview-title")}
           </h2>
           <p className=" text-base mb-6">{t("bot-preview-desc")}</p>
-          <Link to="https://t.me/pndekin_bot" target="_blank" className=" self-center md:self-start">
-            <Button>{t("bot-preview-cta")}</Button>
-          </Link>
+          <ButtonLink
+            to="https://t.me/pndekin_bot"
+            target="_blank"
+            rel="noreferrer"
+            className="self-center md:self-start"
+          >
+            {t("bot-preview-cta")}
+          </ButtonLink>
         </div>
       </div>
     </div>

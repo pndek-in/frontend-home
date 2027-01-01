@@ -13,14 +13,13 @@ function Feature({ title, desc, icon }: FeatureProps) {
   return (
     <Card
       elevation="raised"
-      interactive
-      className="flex items-start gap-4 p-5 text-fg transition-transform duration-200 hover:-translate-y-1"
+      className="flex items-start gap-4 p-5 text-fg"
     >
       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-control bg-brand-subtle text-2xl text-brand-text">
         <Icon icon={icon} />
       </span>
       <div className="flex flex-col gap-1">
-        <h3 className="font-semibold text-fg">{title}</h3>
+        <h2 className="font-semibold text-fg">{title}</h2>
         <p className="text-sm text-fg-muted">{desc}</p>
       </div>
     </Card>

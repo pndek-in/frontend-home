@@ -56,9 +56,9 @@ export default function Hero({ isSuccess, linkData }: HeroProps) {
         <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-fg md:text-6xl md:leading-none">
           {t("hero-header")}
         </h1>
-        <h2 className="mt-5 max-w-xl text-base font-medium text-fg-muted md:text-lg">
+        <p className="mt-5 max-w-xl text-base font-medium text-fg-muted md:text-lg">
           {t("hero-subheader")}
-        </h2>
+        </p>
 
         <div className="mt-9 w-full max-w-xl">
           {linkData?.id ? (
@@ -75,7 +75,9 @@ export default function Hero({ isSuccess, linkData }: HeroProps) {
               <div className="flex w-full rounded-card border border-line bg-surface p-2 shadow-token-lg">
                 <Input
                   placeholder={t("long-link-placeholder", { ns: "common" })}
+                  aria-label={t("long-link-placeholder", { ns: "common" })}
                   name="link"
+                  required
                   variant="group"
                   className="border-none shadow-none"
                 />
