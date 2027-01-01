@@ -56,10 +56,9 @@ export default function CreateForm({ actionData }: CreateFormProps) {
           aria-label={t("long-link-placeholder", { ns: "common" })}
           name="link"
           required
-          variant="group"
           className="border-none shadow-none"
         />
-        <Button type="submit" isGroup name="intent" value="create">
+        <Button type="submit" name="intent" value="create">
           {t("shorten", { ns: "common" })}
         </Button>
       </div>
