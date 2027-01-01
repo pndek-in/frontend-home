@@ -85,7 +85,7 @@ export default function Drawer({ isLoggedIn, homeLink }: DrawerProps) {
 
         {isLoggedIn && (
           <Form id="logout-form" method="post" action="/auth/logout">
-            <Button type="submit" variant="danger" isBlock>
+            <Button type="submit" variant="secondary" isBlock>
               {t("logout")}
             </Button>
           </Form>

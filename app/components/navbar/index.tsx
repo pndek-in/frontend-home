@@ -42,7 +42,7 @@ export default function Navbar({
             <div className=" space-x-2 ml-5 sm:flex hidden">
               {isLoggedIn && isDashboard ? (
                 <Form id="logout-form" method="post" action="/auth/logout">
-                  <Button type="submit" variant="danger">
+                  <Button type="submit" variant="secondary">
                     {t("logout")}
                   </Button>
                 </Form>
