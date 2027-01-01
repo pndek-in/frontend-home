@@ -58,6 +58,7 @@ export default function AnalyticPage({
         {statsData.counters.map((detail) => (
           <Stat
             key={detail.title}
+            className="sm:last:odd:col-span-2"
             label={t(detail.title)}
             value={
               <span

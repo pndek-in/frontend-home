@@ -196,7 +196,6 @@ export default function LinkCard({ data, actionData }: LinkCardProps) {
                 icon={
                   data.status === 1 ? "mdi:archive-arrow-down" : "mdi:restore"
                 }
-                className={data.status === 1 ? "text-danger" : ""}
               />
             </IconButton>
           </Form>
