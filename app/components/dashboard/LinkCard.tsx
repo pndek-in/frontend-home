@@ -15,7 +15,7 @@ import EditLinkModal from "./EditLinkModal"
 import { numberHelper, dateHelper } from "~/utils/helpers"
 
 type LinkCardProps = {
-  isSuccess?: boolean
+  actionData?: { success: boolean }
   data: {
     linkId: number
     path: string
@@ -29,7 +29,7 @@ type LinkCardProps = {
   }
 }
 
-export default function LinkCard({ data, isSuccess }: LinkCardProps) {
+export default function LinkCard({ data, actionData }: LinkCardProps) {
   const { i18n, t } = useTranslation("dashboard")
   const context = useOutletContext() as any
   const format =
@@ -40,7 +40,9 @@ export default function LinkCard({ data, isSuccess }: LinkCardProps) {
   const expiredAt = dayjs(dateHelper.unixTimestampToDate(data.expiredAt || 0))
     .locale(i18n.language)
     .format(format)
-  const isExpired = data.expiredAt && dayjs().isAfter(data.expiredAt)
+  const isExpired =
+    !!data.expiredAt &&
+    dayjs().isAfter(dateHelper.unixTimestampToDate(data.expiredAt))
 
   const copyText = () => {
     navigator.clipboard.writeText(`pndek.in/${data.path}`)
@@ -52,8 +54,8 @@ export default function LinkCard({ data, isSuccess }: LinkCardProps) {
   }
 
   const [isModalVisible, setIsModalVisible] = useState(false)
-  const showModal = useCallback(() => {
-    setIsModalVisible(true)
+  const closeModal = useCallback(() => {
+    setIsModalVisible(false)
   }, [])
 
   return (
@@ -62,25 +64,32 @@ export default function LinkCard({ data, isSuccess }: LinkCardProps) {
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
             {data.hasSecretCode && (
-              <Tooltip content="This short url is protected with secret code">
+              <Tooltip content={t("tooltip-secret-code")}>
                 <Icon
                   icon="mdi:lock-check"
+                  role="img"
+                  aria-label={t("tooltip-secret-code")}
                   className="cursor-help text-lg text-brand-text"
                 />
               </Tooltip>
             )}
-            <button onClick={copyText} className="group min-w-0 text-start">
-              <h2 className="break-all text-lg font-bold text-fg group-hover:underline">
+            <h2 className="min-w-0 text-lg font-bold text-fg">
+              <button
+                type="button"
+                title={t("copy", { ns: "common" })}
+                onClick={copyText}
+                className="break-all text-start hover:underline"
+              >
                 pndek.in/{data.path}
-              </h2>
-            </button>
+              </button>
+            </h2>
             {isExpired ? (
               <Badge color="danger" pill>
-                {t("expired-at").split(" ")[0]}
+                {t("expired")}
               </Badge>
             ) : data.status === 1 ? (
               <Badge color="success" pill dot>
-                {t("active-link").split(" ")[0]}
+                {t("active")}
               </Badge>
             ) : null}
           </div>
@@ -128,9 +137,8 @@ export default function LinkCard({ data, isSuccess }: LinkCardProps) {
         {isModalVisible && (
           <EditLinkModal
             data={data}
-            isSuccess={isSuccess}
-            setIsModalVisible={setIsModalVisible}
-            isModalVisible={isModalVisible}
+            actionData={actionData}
+            onClose={closeModal}
           />
         )}
         <div className="flex items-center gap-1">
@@ -145,7 +153,7 @@ export default function LinkCard({ data, isSuccess }: LinkCardProps) {
               >
                 <IconButton
                   aria-label={t("edit-link")}
-                  onClick={showModal}
+                  onClick={() => setIsModalVisible(true)}
                   disabled={!context.user?.isVerified}
                 >
                   <Icon icon="mdi:link-edit" className="text-brand-text" />

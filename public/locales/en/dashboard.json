@@ -6,7 +6,6 @@
   "active-link": "Active Link",
   "inactive-link": "Inactive Link",
   "placeholder-input-url-description": "Short url description (optional)",
-  "placeholder-input-url-expired-at": "Expired time for short url (optional)",
   "placeholder-input-url-secret-code": "Secret code for short URL (optional)",
   "tooltip-input-url-secret-code": "Leave it blank if you don't want to use secret code",
   "tooltip-need-verify-first": "You need to verify your email first",
@@ -59,9 +58,17 @@
   "expires-at": "Expires at",
   "archive": "Archive",
   "restore": "Restore",
+  "active": "Active",
+  "expired": "Expired",
+  "tooltip-secret-code": "This link is protected with a secret code",
+  "change-secret-code": "Change secret code",
+  "hint-change-secret-code": "Leave it blank to keep the current code",
   "no-data": "No visits in this period",
   "date-range": "Date range",
   "max-range": "Up to {{days}} days at a time",
+  "pick-date": "Pick a date",
+  "pick-time": "Pick a time",
+  "clear-date": "Remove expiry",
   "date-labels": {
     "months": [
       "January",
@@ -94,6 +101,13 @@
     "day": "Day",
     "month": "Month",
     "year": "Year",
+    "done": "Done",
+    "unavailable": "Not available"
+  },
+  "time-labels": {
+    "hour": "Hour",
+    "minute": "Minute",
+    "half": "AM or PM",
     "done": "Done",
     "unavailable": "Not available"
   }

@@ -6,7 +6,6 @@ import type {
 } from "react-router"
 import { useTranslation } from "react-i18next"
 import { Icon } from "@iconify-icon/react"
-import { useState } from "react"
 
 import { Dashboard } from "~/components"
 import { UnclaimedLink } from "~/components/shared"
@@ -118,9 +117,14 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       const path = formData.get("path") as string
       const existingLink = await authorizeLink(linkId, userData.userId)
 
-      const payload: any = { path, description, secretCode }
-      if (expiredAt) {
-        payload.expiredAt = dateHelper.dateToUnixTimestamp(new Date(expiredAt))
+      const payload = {
+        path,
+        description,
+        secretCode,
+        // Left empty to remove the expiry
+        expiredAt: expiredAt
+          ? dateHelper.dateToUnixTimestamp(new Date(expiredAt))
+          : null
       }
 
       const response = await updateLink(linkId, existingLink.path, payload)
@@ -167,14 +171,10 @@ export default function DashboardLinks() {
   const navigate = useNavigate()
   const actionData = useActionData<typeof action>()
   const { lists, status, masonryLists, linkData } = useLoaderData<typeof loader>()
-  const isSuccess = actionData?.success
 
-  const [activeSegment, setActiveSegment] = useState(
-    status === 1 ? "active" : "inactive"
-  )
+  const activeSegment = status === 1 ? "active" : "inactive"
 
   const changeTab = (value: string) => {
-    setActiveSegment(value)
     navigate(`/dashboard/links?status=${value}`)
   }
 
@@ -198,25 +198,37 @@ export default function DashboardLinks() {
           />
         }
       />
-      <Dashboard.CreateForm isReset={isSuccess} />
+      <Dashboard.CreateForm actionData={actionData} />
 
       {hasLinks ? (
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="hidden flex-col space-y-4 lg:flex">
             {linkData?.id && <UnclaimedLink linkData={linkData} />}
-            {masonryLists.left.map((data: any, i: number) => (
-              <Dashboard.LinkCard key={i} data={data} isSuccess={isSuccess} />
+            {masonryLists.left.map((data: any) => (
+              <Dashboard.LinkCard
+                key={data.linkId}
+                data={data}
+                actionData={actionData}
+              />
             ))}
           </div>
           <div className="hidden flex-col space-y-4 lg:flex">
-            {masonryLists.right.map((data: any, i: number) => (
-              <Dashboard.LinkCard key={i} data={data} isSuccess={isSuccess} />
+            {masonryLists.right.map((data: any) => (
+              <Dashboard.LinkCard
+                key={data.linkId}
+                data={data}
+                actionData={actionData}
+              />
             ))}
           </div>
           <div className="flex flex-col space-y-4 lg:hidden">
             {linkData?.id && <UnclaimedLink linkData={linkData} />}
-            {lists.map((data: any, i: number) => (
-              <Dashboard.LinkCard key={i} data={data} isSuccess={isSuccess} />
+            {lists.map((data: any) => (
+              <Dashboard.LinkCard
+                key={data.linkId}
+                data={data}
+                actionData={actionData}
+              />
             ))}
           </div>
         </div>

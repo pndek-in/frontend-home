@@ -6,7 +6,6 @@
   "active-link": "Tautan Aktif",
   "inactive-link": "Tautan Tidak Aktif",
   "placeholder-input-url-description": "Deskripsi tautan pendek (opsional)",
-  "placeholder-input-url-expired-at": "Waktu kedaluwarsa untuk tautan pendek (opsional)",
   "placeholder-input-url-secret-code": "Kode rahasia untuk tautan pendek (opsional)",
   "tooltip-input-url-secret-code": "Biarkan kosong jika anda tidak ingin menggunakan kode rahasia",
   "tooltip-need-verify-first": "Anda harus memverifikasi akun anda terlebih dahulu",
@@ -59,9 +58,17 @@
   "expires-at": "Kedaluwarsa pada",
   "archive": "Arsipkan",
   "restore": "Pulihkan",
+  "active": "Aktif",
+  "expired": "Kedaluwarsa",
+  "tooltip-secret-code": "Tautan ini dilindungi dengan kode rahasia",
+  "change-secret-code": "Ubah kode rahasia",
+  "hint-change-secret-code": "Biarkan kosong untuk tetap memakai kode saat ini",
   "no-data": "Tidak ada kunjungan dalam periode ini",
   "date-range": "Rentang tanggal",
   "max-range": "Maksimal {{days}} hari sekaligus",
+  "pick-date": "Pilih tanggal",
+  "pick-time": "Pilih waktu",
+  "clear-date": "Hapus waktu kedaluwarsa",
   "date-labels": {
     "months": [
       "Januari",
@@ -94,6 +101,13 @@
     "day": "Hari",
     "month": "Bulan",
     "year": "Tahun",
+    "done": "Selesai",
+    "unavailable": "Tidak tersedia"
+  },
+  "time-labels": {
+    "hour": "Jam",
+    "minute": "Menit",
+    "half": "AM atau PM",
     "done": "Selesai",
     "unavailable": "Tidak tersedia"
   }

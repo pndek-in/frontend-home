@@ -219,7 +219,7 @@ export const updateLink = async (
   existingPath: string,
   payload: {
     description?: string
-    expiredAt?: number
+    expiredAt?: number | null
     secretCode?: string
     path?: string
   }

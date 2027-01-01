@@ -22,5 +22,6 @@
   "unlock-link": "Unlock",
   "redirecting": "Redirecting to",
   "redirect-countdown": "Redirecting in {{seconds}} second(s)...",
-  "redirect-failed": "If you are not redirected automatically, please click the link above."
+  "redirect-failed": "If you are not redirected automatically, please click the link above.",
+  "copy": "Copy"
 }
