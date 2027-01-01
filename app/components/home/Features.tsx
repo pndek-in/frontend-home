@@ -1,31 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { Icon } from "@iconify-icon/react"
 
-import { Card } from "~/components/ui/card"
-
-type FeatureProps = {
-  title: string
-  desc: string
-  icon: string
-}
-
-function Feature({ title, desc, icon }: FeatureProps) {
-  return (
-    <Card
-      elevation="raised"
-      className="flex items-start gap-4 p-5 text-fg"
-    >
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-control bg-brand-subtle text-2xl text-brand-text">
-        <Icon icon={icon} />
-      </span>
-      <div className="flex flex-col gap-1">
-        <h2 className="font-semibold text-fg">{title}</h2>
-        <p className="text-sm text-fg-muted">{desc}</p>
-      </div>
-    </Card>
-  )
-}
-
 export default function Features() {
   const { t } = useTranslation("home")
   const features = [
@@ -47,9 +22,15 @@ export default function Features() {
   ]
 
   return (
-    <div className="xl:max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-10 mb-40 min-h-[136px] px-5">
-      {features.map((feature, index) => (
-        <Feature key={index} {...feature} />
+    <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-6 px-5 md:grid-cols-3 md:gap-10">
+      {features.map((feature) => (
+        <div key={feature.icon} className="flex items-start gap-3">
+          <Icon icon={feature.icon} className="shrink-0 text-2xl text-fg" />
+          <div className="flex flex-col gap-1">
+            <h2 className="font-semibold text-fg">{feature.title}</h2>
+            <p className="text-pretty text-sm text-fg-muted">{feature.desc}</p>
+          </div>
+        </div>
       ))}
     </div>
   )
