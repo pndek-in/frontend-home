@@ -5,6 +5,7 @@ import type {
 } from "react-router"
 import { useEffect, useState } from "react"
 import {
+  data,
   useLoaderData,
   useActionData,
   useParams,
@@ -16,10 +17,13 @@ import dayjs from "dayjs"
 import { dateHelper } from "~/utils/helpers"
 import { userState } from "~/services/cookies.server"
 import { Dashboard } from "~/components"
+import { ButtonLink } from "~/components/shared"
 import PageHeader from "~/components/dashboard/PageHeader"
 import { authenticate } from "~/server/auth/authenticate.server"
 import { authorizeLink } from "~/server/auth/authorize-link.server"
 import { getLinkStats } from "~/server/services/stats.server"
+
+export { default as ErrorBoundary } from "~/components/dashboard/LoadError"
 
 export const meta: MetaFunction = () => {
   const { t } = useTranslation("meta")
@@ -27,7 +31,14 @@ export const meta: MetaFunction = () => {
   return [{ title: t("meta-dashboard-analytics-title") }]
 }
 
-const emptyStats: Awaited<ReturnType<typeof getLinkStats>>["data"] = { counters: [], chart: { labels: [], data: [] }, tables: [], link: { path: "" } }
+/** Someone else's link looks the same as one that does not exist */
+const requireOwnLink = (linkId: number, userId: number) =>
+  authorizeLink(linkId, userId).catch((err) => {
+    if (err.status === 404 || err.status === 401) {
+      throw data(null, { status: 404 })
+    }
+    throw err
+  })
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
   const maxRange = 14
@@ -36,17 +47,13 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
   const start = dayjs().subtract(maxRange, "day").toDate()
   const end = dayjs().toDate()
 
-  let stats = emptyStats
-  try {
-    const userData = await authenticate(user.token)
-    await authorizeLink(id, userData.userId)
-    const response = await getLinkStats(
-      id,
-      dateHelper.dateToUnixTimestamp(start),
-      dateHelper.dateToUnixTimestamp(end)
-    )
-    stats = response.data || emptyStats
-  } catch {}
+  const userData = await authenticate(user.token)
+  await requireOwnLink(id, userData.userId)
+  const { data: stats } = await getLinkStats(
+    id,
+    dateHelper.dateToUnixTimestamp(start),
+    dateHelper.dateToUnixTimestamp(end)
+  )
 
   return { stats, maxRange }
 }
@@ -56,8 +63,8 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
   const id = Number(params.id)
   const formData = await request.formData()
   const rangeData = formData.getAll("range[]")
-  const startDate = dateHelper.getEnglishDate(rangeData[0] as string)
-  const endDate = dateHelper.getEnglishDate(rangeData[1] as string)
+  const startDate = rangeData[0] as string
+  const endDate = rangeData[1] as string
 
   const startUnix = dateHelper.dateToUnixTimestamp(
     dayjs(`${startDate} 00:00:00`).toDate()
@@ -66,13 +73,9 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     dayjs(`${endDate} 23:59:59`).toDate()
   )
 
-  let stats = emptyStats
-  try {
-    const userData = await authenticate(user.token)
-    await authorizeLink(id, userData.userId)
-    const response = await getLinkStats(id, startUnix, endUnix)
-    stats = response.data || emptyStats
-  } catch {}
+  const userData = await authenticate(user.token)
+  await requireOwnLink(id, userData.userId)
+  const { data: stats } = await getLinkStats(id, startUnix, endUnix)
 
   return { stats }
 }
@@ -104,6 +107,11 @@ export default function DashboardAnalytics() {
         icon="line-md:document-report"
         title={t("analytics")}
         subtitle={`pndek.in/${stats.link.path}`}
+        action={
+          <ButtonLink to="/dashboard/links" variant="secondary">
+            {t("all-links")}
+          </ButtonLink>
+        }
       />
       <Dashboard.AnalyticPage
         action={`/dashboard/analytics/${linkId}`}

@@ -31,44 +31,44 @@ export default function Article({
 
   return (
     <>
-      <h1 className="text-2xl font-bold mb-16 text-fg">
+      <h1 className="text-2xl font-bold mb-10 text-balance text-fg sm:text-3xl">
         {title}
       </h1>
       {articles.map((article, iArticle) => (
-        <div key={iArticle} className="w-full lg:w-3/4 mb-8">
+        <div key={iArticle} className="mb-8">
           {article.title && (
-            <h2 className="text-xl font-bold text-center mb-4 text-fg">
+            <h2 className="text-xl font-bold mb-4 text-fg">
               {article.title}
             </h2>
           )}
-          <ul className="pl-4">
+          <ul>
             {article.contents.map((content, iContent) => (
-              <div key={`${iArticle}-${iContent}`}>
-                <li
-                  className={`text-sm text-fg mb-4 ${
-                    content.type === "list" ? " list-disc ml-4" : ""
-                  }`}
-                  dangerouslySetInnerHTML={{ __html: content.text }}
-                />
+              <li
+                key={`${iArticle}-${iContent}`}
+                className={`text-base leading-relaxed text-fg mb-4 ${
+                  content.type === "list" ? "list-disc ml-5" : ""
+                }`}
+              >
+                <span dangerouslySetInnerHTML={{ __html: content.text }} />
                 {content.childs && (
-                  <ul className="pl-4">
+                  <ul className="mt-3">
                     {content.childs.map((child, iChild) => (
                       <li
                         key={`${iArticle}-${iContent}-${iChild}`}
-                        className="text-sm text-fg mb-4 list-disc ml-4"
+                        className="mb-2 list-disc ml-5"
                         dangerouslySetInnerHTML={{ __html: child }}
                       />
                     ))}
                   </ul>
                 )}
-              </div>
+              </li>
             ))}
           </ul>
         </div>
       ))}
 
       {latestUpdate && (
-        <p className="text-sm text-fg lg:w-3/4 mt-8 w-full">
+        <p className="text-sm text-fg mt-8">
           {t("last-updated")}: {latestUpdateDate}
         </p>
       )}

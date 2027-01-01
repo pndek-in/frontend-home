@@ -1,6 +1,7 @@
 import { Select as JLSelect } from "~/components/ui/select"
 
 type DropdownProps = {
+  label?: string // for screen readers
   defaultValue?: string
   value?: string
   width?: string // tailwindcss width class
@@ -14,6 +15,7 @@ type DropdownProps = {
 }
 
 function Dropdown({
+  label,
   defaultValue,
   value,
   options = [],
@@ -24,6 +26,7 @@ function Dropdown({
   return (
     <div style={{ width: isBlock ? "100%" : "fit-content" }}>
       <JLSelect
+        aria-label={label}
         value={value}
         defaultValue={value == null ? defaultValue : undefined}
         options={options}

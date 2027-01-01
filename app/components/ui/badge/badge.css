@@ -15,6 +15,25 @@
 .jl-badge--pill { border-radius: var(--radius-pill); padding: 0 var(--space-3); }
 .jl-badge svg { width: 1.05em; height: 1.05em; }
 .jl-badge__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.jl-badge__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 1px;
+  margin-right: -3px;
+  padding: 0;
+  width: 1.15em;
+  height: 1.15em;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.jl-badge__remove:hover { opacity: 1; }
+.jl-badge__remove svg { width: 0.8em; height: 0.8em; }
 
 .jl-badge--neutral { background: var(--surface-muted); color: var(--text-secondary); }
 .jl-badge--brand   { background: var(--accent-subtle); color: var(--text-brand); }
@@ -23,9 +42,9 @@
 .jl-badge--danger  { background: var(--danger-subtle); color: var(--danger-text); }
 .jl-badge--info    { background: var(--info-subtle); color: var(--info-text); }
 
-.jl-badge--solid.jl-badge--neutral { background: var(--neutral-700); color: #fff; }
-.jl-badge--solid.jl-badge--brand   { background: var(--accent); color: #fff; }
-.jl-badge--solid.jl-badge--success { background: var(--success); color: #fff; }
-.jl-badge--solid.jl-badge--warning { background: var(--warning); color: #fff; }
-.jl-badge--solid.jl-badge--danger  { background: var(--danger); color: #fff; }
-.jl-badge--solid.jl-badge--info    { background: var(--info); color: #fff; }
+.jl-badge--solid.jl-badge--neutral { background: var(--neutral-700); color: var(--text-on-brand); }
+.jl-badge--solid.jl-badge--brand   { background: var(--accent); color: var(--text-on-brand); }
+.jl-badge--solid.jl-badge--success { background: var(--success-solid, var(--success)); color: var(--text-on-brand); }
+.jl-badge--solid.jl-badge--warning { background: var(--warning-solid, var(--warning)); color: var(--text-on-brand); }
+.jl-badge--solid.jl-badge--danger  { background: var(--danger-solid, var(--danger)); color: var(--text-on-brand); }
+.jl-badge--solid.jl-badge--info    { background: var(--info-solid, var(--info)); color: var(--text-on-brand); }

@@ -1,78 +1,82 @@
+import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import "dayjs/locale/id.js"
 import dayjs, { Dayjs } from "dayjs"
-import { DatePicker } from "antd"
-import type { DatePickerProps } from "antd/es/date-picker"
+import "dayjs/locale/id.js"
 import { Icon } from "@iconify-icon/react"
 
+import { DatePicker } from "~/components/ui/date-picker"
+import type { DateLabels } from "~/components/ui/date-picker"
+import { TimePicker } from "~/components/ui/time-picker"
+import type { TimeLabels } from "~/components/ui/time-picker"
+import { IconButton } from "~/components/ui/icon-button"
+
 type CalendarTimePickerProps = {
-  placeholder?: string
-  className?: string
-  [key: string]: any // Additional props
+  name: string
+  label: string
+  defaultValue?: Date | null
 }
 
 export default function CalendarTimePicker({
-  placeholder,
-  className,
-  ...otherProps
+  name,
+  label,
+  defaultValue = null
 }: CalendarTimePickerProps) {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation("dashboard")
+  const [value, setValue] = useState<Dayjs | null>(
+    defaultValue && dayjs(defaultValue)
+  )
+  const now = dayjs()
 
-  const range = (start: number, end: number) => {
-    const result = []
-    for (let i = start; i < end; i++) {
-      result.push(i)
-    }
-    return result
+  const changeDate = (date: Date) => {
+    // The end of the day, until a time is picked
+    const time = value ?? dayjs(date).endOf("day")
+    const next = dayjs(date).hour(time.hour()).minute(time.minute())
+    setValue(next.isBefore(now) ? next.endOf("day") : next)
   }
 
-  // eslint-disable-next-line arrow-body-style
-  const disabledDate: DatePickerProps["disabledDate"] = (current) => {
-    // Can not select days before today
-    return current < dayjs().startOf("day")
-  }
-
-  const disabledDateTime = (current: Dayjs | null) => {
-    const now = dayjs()
-
-    // if now and current have same date and hour
-    // then we need to disable all hour & minutes before now
-    // else we can enable all hour & minutes
-
-    if (current && now.isSame(current, "hour")) {
-      return {
-        disabledHours: () => range(0, now.hour()),
-        disabledMinutes: () => range(0, now.minute())
-      }
-    } else if (current && now.isSame(current, "day")) {
-      return {
-        disabledHours: () => range(0, now.hour())
-      }
-    } else {
-      return {}
-    }
-  }
-
-  const customFormat: DatePickerProps["format"] = (value) => {
-    return value
-      ? dayjs(value).locale(i18n.language).format("DD MMMM YYYY HH:mm")
-      : ""
+  const changeTime = (time: string) => {
+    const [hour, minute] = time.split(":").map(Number)
+    setValue((prev) => prev && prev.hour(hour).minute(minute))
   }
 
   return (
-    <DatePicker
-      placeholder={placeholder}
-      className={`h-[38px] rounded-lg text-sm font-sans w-full ${className}`}
-      disabledDate={disabledDate}
-      disabledTime={disabledDateTime}
-      showTime={{
-        hideDisabledOptions: true,
-        format: "HH:mm"
-      }}
-      showNow={false}
-      suffixIcon={<Icon icon="mdi:calendar" className=" text-gray-500" />}
-      format={customFormat}
-      {...otherProps}
-    />
+    <div role="group" aria-label={label} className="flex items-center gap-2">
+      <DatePicker
+        className="min-w-0 flex-[3]"
+        value={value?.toDate() ?? null}
+        onChange={changeDate}
+        min={now.toDate()}
+        placeholder={t("pick-date")}
+        format={(date) =>
+          dayjs(date).locale(i18n.language).format("D MMM YYYY")
+        }
+        labels={
+          t("date-labels", { returnObjects: true }) as Partial<DateLabels>
+        }
+      />
+      <TimePicker
+        className="min-w-0 flex-[2]"
+        value={value?.format("HH:mm") ?? null}
+        onChange={changeTime}
+        min={value?.isSame(now, "day") ? now.format("HH:mm") : undefined}
+        disabled={!value}
+        hour12={i18n.language === "en"}
+        placeholder={t("pick-time")}
+        labels={
+          t("time-labels", { returnObjects: true }) as Partial<TimeLabels>
+        }
+        align="end"
+      />
+      {value && (
+        <IconButton
+          aria-label={t("clear-date")}
+          onClick={() => setValue(null)}
+        >
+          <Icon icon="mdi:close" />
+        </IconButton>
+      )}
+      {/* With its time zone, as the server's may differ */}
+      <input type="hidden" name={name} value={value?.toISOString() ?? ""} />
+    </div>
   )
 }

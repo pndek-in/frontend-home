@@ -6,11 +6,11 @@ import type {
 } from "react-router"
 import { useTranslation } from "react-i18next"
 import { Icon } from "@iconify-icon/react"
-import { useState } from "react"
 
 import { Dashboard } from "~/components"
 import { UnclaimedLink } from "~/components/shared"
 import { SegmentedControl } from "~/components/ui/segmented-control"
+import { Card } from "~/components/ui/card"
 import { EmptyState } from "~/components/ui/empty-state"
 import PageHeader from "~/components/dashboard/PageHeader"
 import { dateHelper, isUrlValid } from "~/utils/helpers"
@@ -24,6 +24,8 @@ import {
   updateLinkStatus,
   claimLink
 } from "~/server/services/link.server"
+
+export { default as ErrorBoundary } from "~/components/dashboard/LoadError"
 
 export const meta: MetaFunction = () => {
   const { t } = useTranslation("meta")
@@ -42,19 +44,21 @@ export async function loader({ request, url }: LoaderFunctionArgs) {
   }
 
   const statusNum = status === "active" ? 1 : 0
-  let lists: any[] = []
-
-  try {
-    const userData = await authenticate(user.token)
-    lists = await getLinkList(userData.userId, statusNum)
-  } catch {}
+  const userData = await authenticate(user.token)
+  const lists: any[] = await getLinkList(userData.userId, statusNum)
 
   const masonryLists = {
     left: lists.filter((_: any, i: number) => i % 2 === 0),
     right: lists.filter((_: any, i: number) => i % 2 === 1)
   }
 
-  return { lists, masonryLists, status: statusNum, linkData }
+  return {
+    lists,
+    masonryLists,
+    status: statusNum,
+    // It is an active link, so it does not belong with the archived ones
+    linkData: statusNum === 1 ? linkData : {}
+  }
 }
 
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -118,9 +122,14 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       const path = formData.get("path") as string
       const existingLink = await authorizeLink(linkId, userData.userId)
 
-      const payload: any = { path, description, secretCode }
-      if (expiredAt) {
-        payload.expiredAt = dateHelper.dateToUnixTimestamp(new Date(expiredAt))
+      const payload = {
+        path,
+        description,
+        secretCode,
+        // Left empty to remove the expiry
+        expiredAt: expiredAt
+          ? dateHelper.dateToUnixTimestamp(new Date(expiredAt))
+          : null
       }
 
       const response = await updateLink(linkId, existingLink.path, payload)
@@ -167,14 +176,10 @@ export default function DashboardLinks() {
   const navigate = useNavigate()
   const actionData = useActionData<typeof action>()
   const { lists, status, masonryLists, linkData } = useLoaderData<typeof loader>()
-  const isSuccess = actionData?.success
 
-  const [activeSegment, setActiveSegment] = useState(
-    status === 1 ? "active" : "inactive"
-  )
+  const activeSegment = status === 1 ? "active" : "inactive"
 
   const changeTab = (value: string) => {
-    setActiveSegment(value)
     navigate(`/dashboard/links?status=${value}`)
   }
 
@@ -198,30 +203,42 @@ export default function DashboardLinks() {
           />
         }
       />
-      <Dashboard.CreateForm isReset={isSuccess} />
+      <Dashboard.CreateForm actionData={actionData} />
 
       {hasLinks ? (
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="hidden flex-col space-y-4 lg:flex">
             {linkData?.id && <UnclaimedLink linkData={linkData} />}
-            {masonryLists.left.map((data: any, i: number) => (
-              <Dashboard.LinkCard key={i} data={data} isSuccess={isSuccess} />
+            {masonryLists.left.map((data: any) => (
+              <Dashboard.LinkCard
+                key={data.linkId}
+                data={data}
+                actionData={actionData}
+              />
             ))}
           </div>
           <div className="hidden flex-col space-y-4 lg:flex">
-            {masonryLists.right.map((data: any, i: number) => (
-              <Dashboard.LinkCard key={i} data={data} isSuccess={isSuccess} />
+            {masonryLists.right.map((data: any) => (
+              <Dashboard.LinkCard
+                key={data.linkId}
+                data={data}
+                actionData={actionData}
+              />
             ))}
           </div>
           <div className="flex flex-col space-y-4 lg:hidden">
             {linkData?.id && <UnclaimedLink linkData={linkData} />}
-            {lists.map((data: any, i: number) => (
-              <Dashboard.LinkCard key={i} data={data} isSuccess={isSuccess} />
+            {lists.map((data: any) => (
+              <Dashboard.LinkCard
+                key={data.linkId}
+                data={data}
+                actionData={actionData}
+              />
             ))}
           </div>
         </div>
       ) : (
-        <div className="mt-4 rounded-card border border-line bg-surface p-6 shadow-token">
+        <Card elevation="raised" className="mt-4 p-6">
           <EmptyState
             icon={<Icon icon="line-md:external-link" />}
             title={t("no-links-title")}
@@ -231,7 +248,7 @@ export default function DashboardLinks() {
                 : t("no-links-inactive-desc")
             }
           />
-        </div>
+        </Card>
       )}
     </>
   )

@@ -19,13 +19,13 @@ import PageHeader from "~/components/dashboard/PageHeader"
 import { authenticate } from "~/server/auth/authenticate.server"
 import { getUserStats } from "~/server/services/stats.server"
 
+export { default as ErrorBoundary } from "~/components/dashboard/LoadError"
+
 export const meta: MetaFunction = () => {
   const { t } = useTranslation("meta")
 
   return [{ title: t("meta-dashboard-analytics-title") }]
 }
-
-const emptyStats: Awaited<ReturnType<typeof getUserStats>>["data"] = { counters: [], chart: { labels: [], data: [] }, tables: [] }
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const maxRange = 14
@@ -33,16 +33,12 @@ export async function loader({ request }: LoaderFunctionArgs) {
   const start = dayjs().subtract(maxRange, "day").toDate()
   const end = dayjs().toDate()
 
-  let stats = emptyStats
-  try {
-    const userData = await authenticate(user.token)
-    const response = await getUserStats(
-      userData.userId,
-      dateHelper.dateToUnixTimestamp(start),
-      dateHelper.dateToUnixTimestamp(end)
-    )
-    stats = response.data || emptyStats
-  } catch {}
+  const userData = await authenticate(user.token)
+  const { data: stats } = await getUserStats(
+    userData.userId,
+    dateHelper.dateToUnixTimestamp(start),
+    dateHelper.dateToUnixTimestamp(end)
+  )
 
   return { stats, maxRange }
 }
@@ -51,8 +47,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const user = (await userState.parse(request.headers.get("Cookie"))) || {}
   const formData = await request.formData()
   const rangeData = formData.getAll("range[]")
-  const startDate = dateHelper.getEnglishDate(rangeData[0] as string)
-  const endDate = dateHelper.getEnglishDate(rangeData[1] as string)
+  const startDate = rangeData[0] as string
+  const endDate = rangeData[1] as string
 
   const startUnix = dateHelper.dateToUnixTimestamp(
     dayjs(`${startDate} 00:00:00`).toDate()
@@ -61,12 +57,12 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     dayjs(`${endDate} 23:59:59`).toDate()
   )
 
-  let stats = emptyStats
-  try {
-    const userData = await authenticate(user.token)
-    const response = await getUserStats(userData.userId, startUnix, endUnix)
-    stats = response.data || emptyStats
-  } catch {}
+  const userData = await authenticate(user.token)
+  const { data: stats } = await getUserStats(
+    userData.userId,
+    startUnix,
+    endUnix
+  )
 
   return { stats }
 }

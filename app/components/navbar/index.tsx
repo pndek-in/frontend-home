@@ -3,10 +3,9 @@ import { useTranslation } from "react-i18next"
 
 import ThemeToggleButton from "./ThemeToggleButton"
 import LanguageSelect from "./LanguageSelect"
-import { Button, Drawer } from "~/components/shared"
+import Logo from "./Logo"
+import { Button, ButtonLink, Drawer } from "~/components/shared"
 import { Theme } from "~/types/theme"
-import ImageLogo from "~/assets/logo.svg"
-import ImageLogoInverted from "~/assets/logo-inverted.svg"
 
 export default function Navbar({
   theme = Theme.Light,
@@ -26,24 +25,15 @@ export default function Navbar({
   const homeLink = isDashboard ? "/dashboard" : "/"
 
   return (
-    <header className="bg-surface/80 backdrop-blur-sm border-b border-line h-[64px] sticky top-0 z-30">
+    <header className="bg-surface border-b border-line h-[64px] sticky top-0 z-30">
       <nav className="lg:max-w-7xl mx-auto flex flex-row-reverse sm:flex-row justify-between items-center p-5 h-16">
-        <div className="sm:hidden flex items-center">
-          <Drawer homeLink={homeLink} isLoggedIn={isLoggedIn} />
-        </div>
+        {!isError && (
+          <div className="sm:hidden flex items-center">
+            <Drawer homeLink={homeLink} isLoggedIn={isLoggedIn} />
+          </div>
+        )}
         <Link to={homeLink}>
-          {/* Black logo in light mode, white (inverted) in dark mode — toggled
-              purely via the `.dark` class so it always matches the theme. */}
-          <img
-            src={ImageLogo}
-            className="block dark:hidden h-8 w-auto"
-            title="pndek.in"
-          />
-          <img
-            src={ImageLogoInverted}
-            className="hidden dark:block h-8 w-auto"
-            title="pndek.in"
-          />
+          <Logo />
         </Link>
         {!isError && (
           <div className=" flex items-center">
@@ -52,22 +42,18 @@ export default function Navbar({
             <div className=" space-x-2 ml-5 sm:flex hidden">
               {isLoggedIn && isDashboard ? (
                 <Form id="logout-form" method="post" action="/auth/logout">
-                  <Button type="submit" variant="danger">
+                  <Button type="submit" variant="secondary">
                     {t("logout")}
                   </Button>
                 </Form>
               ) : isLoggedIn && !isDashboard ? (
-                <Link to="/dashboard">
-                  <Button>{t("dashboard")}</Button>
-                </Link>
+                <ButtonLink to="/dashboard">{t("dashboard")}</ButtonLink>
               ) : (
                 <>
-                  <Link to="/login">
-                    <Button variant="ghost">{t("login")}</Button>
-                  </Link>
-                  <Link to="/register">
-                    <Button>{t("register")}</Button>
-                  </Link>
+                  <ButtonLink to="/login" variant="ghost">
+                    {t("login")}
+                  </ButtonLink>
+                  <ButtonLink to="/register">{t("register")}</ButtonLink>
                 </>
               )}
             </div>

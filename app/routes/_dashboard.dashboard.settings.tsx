@@ -14,6 +14,8 @@ import {
   requestVerifEmail
 } from "~/server/services/auth.server"
 
+export { default as ErrorBoundary } from "~/components/dashboard/LoadError"
+
 export const meta: MetaFunction = () => {
   const { t } = useTranslation("meta")
 
@@ -48,7 +50,10 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     headers.append(
       "Set-Cookie",
       await globalToast.serialize({
-        content: "Failed to send email!",
+        content:
+          intent === "generate-telegram-token"
+            ? "Failed to generate token!"
+            : "Failed to send email!",
         type: "error"
       })
     )

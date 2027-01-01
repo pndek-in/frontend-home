@@ -20,7 +20,7 @@ import { createLinkWithoutAuth } from "~/server/services/link.server"
 import { getHomeStats } from "~/server/services/stats.server"
 
 export const handle = {
-  i18n: ["home", "meta"]
+  i18n: ["home", "meta", "message"]
 }
 
 export const meta: MetaFunction = () => {
@@ -35,31 +35,20 @@ export const meta: MetaFunction = () => {
 export const action = async ({ request }: ActionFunctionArgs) => {
   const headers = new Headers()
   const formData = await request.formData()
-  const link = String(formData.get("link"))
+  const link = String(formData.get("link") ?? "").trim()
   const intent = String(formData.get("intent"))
-
-  let isSuccess = false
 
   if (intent === "create") {
     if (!link) {
-      headers.append(
-        "Set-Cookie",
-        await globalToast.serialize({ content: "Link is required!", type: "error" })
-      )
-      return redirect("/", { headers })
+      return data({ error: "Link is required!", link }, { status: 400 })
     }
 
     if (!isUrlValid(link)) {
-      headers.append(
-        "Set-Cookie",
-        await globalToast.serialize({ content: "Link is not valid!", type: "error" })
-      )
-      return redirect("/", { headers })
+      return data({ error: "Link is not valid!", link }, { status: 400 })
     }
 
     try {
       const response = await createLinkWithoutAuth({ url: link })
-      isSuccess = true
 
       headers.append(
         "Set-Cookie",
@@ -76,14 +65,11 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
       return redirect("/", { headers })
     } catch (err: any) {
-      headers.append(
-        "Set-Cookie",
-        await globalToast.serialize({ content: err.message, type: "error" })
-      )
+      return data({ error: String(err.message), link }, { status: 400 })
     }
   }
 
-  return data({ isSuccess }, { headers })
+  return redirect("/")
 }
 
 export async function loader({ request }: LoaderFunctionArgs) {
@@ -109,7 +95,7 @@ export default function Index() {
       {!context?.isLoggedIn && (
         <GoogleLogin isPrompt googleClientId={googleClientId} />
       )}
-      <Home.Hero isSuccess={actionData?.isSuccess} linkData={linkData} />
+      <Home.Hero actionData={actionData} linkData={linkData} />
       <Home.Features />
       <Home.TelegramExample />
       <Home.Statistic stats={stats} />

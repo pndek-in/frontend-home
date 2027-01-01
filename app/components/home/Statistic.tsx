@@ -10,9 +10,9 @@ type CounterContentProps = {
 function CounterContent({ count, title }: CounterContentProps) {
   return (
     <div className="flex-1 p-4 text-center">
-      <h3 className="mb-2 text-4xl font-extrabold tracking-tight text-brand-text sm:text-5xl">
+      <p className="mb-2 text-4xl font-extrabold tabular-nums tracking-tight text-brand-text sm:text-5xl">
         <Counter total={count} />
-      </h3>
+      </p>
       <p className="text-base font-medium text-fg-muted sm:text-lg">{title}</p>
     </div>
   )
@@ -44,8 +44,8 @@ export default function Statistic({ stats }: StatisticProps) {
   ]
 
   return (
-    <div className="px-5 py-20">
-      <div className="mx-auto flex w-full max-w-4xl flex-col divide-y divide-line rounded-card border border-line bg-subtle p-6 sm:flex-row sm:divide-x sm:divide-y-0">
+    <div className="px-5 pb-20">
+      <div className="mx-auto flex w-full max-w-5xl flex-col divide-y divide-line rounded-card border border-line bg-subtle p-6 sm:flex-row sm:divide-x sm:divide-y-0">
         {counters.map((counter, index) => (
           <CounterContent key={index} {...counter} />
         ))}

@@ -1,52 +1,62 @@
+import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { DatePicker } from "antd"
-import type { DatePickerProps } from "antd"
-import dayjs, { Dayjs } from "dayjs"
+import dayjs from "dayjs"
 import "dayjs/locale/id.js"
 
+import { DatePicker } from "~/components/ui/date-picker"
+import type { DateLabels, DateRange } from "~/components/ui/date-picker"
+
 type CalendarRangePickerProps = {
-  className?: string
-  maxRange?: number
-  [key: string]: any // Additional props
+  name: string
+  maxRange: number
 }
 
 export default function CalendarRangePicker({
-  className,
-  maxRange = 7,
-  ...otherProps
+  name,
+  maxRange
 }: CalendarRangePickerProps) {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation("dashboard")
+  const [range, setRange] = useState<DateRange>(() => ({
+    start: dayjs().subtract(maxRange, "day").toDate(),
+    end: dayjs().toDate()
+  }))
 
-  const { RangePicker } = DatePicker
-  const disabledDate: DatePickerProps["disabledDate"] = (
-    current: Dayjs,
-    { from }: { from?: Dayjs }
-  ) => {
-    if (from) {
-      return Math.abs(current.diff(from, "days")) >= maxRange
-    }
-
-    return false
+  const changeRange = ({ start, end }: DateRange) => {
+    const latestEnd = dayjs(start).add(maxRange, "day").toDate()
+    setRange({ start, end: end > latestEnd ? latestEnd : end })
   }
-
-  const customFormat: DatePickerProps["format"] = (value) => {
-    return value
-      ? dayjs(value).locale(i18n.language).format("DD MMMM YYYY")
-      : ""
-  }
-
-  // defaulValue is today to maxRange backwards
-  const today = dayjs()
-  const defaultValues: [Dayjs, Dayjs] = [today.subtract(maxRange, "day"), today]
 
   return (
-    <RangePicker
-      className={`h-[38px] rounded-lg text-sm font-sans ${className}`}
-      disabledDate={disabledDate}
-      format={customFormat}
-      allowClear={false}
-      defaultValue={defaultValues}
-      {...otherProps}
-    />
+    <div
+      role="group"
+      aria-label={t("date-range")}
+      className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3"
+    >
+      <DatePicker
+        range
+        value={range}
+        onChange={changeRange}
+        max={new Date()}
+        format={(date) =>
+          dayjs(date).locale(i18n.language).format("D MMM YYYY")
+        }
+        labels={
+          t("date-labels", { returnObjects: true }) as Partial<DateLabels>
+        }
+      />
+      <input
+        type="hidden"
+        name={name}
+        value={dayjs(range.start).format("YYYY-MM-DD")}
+      />
+      <input
+        type="hidden"
+        name={name}
+        value={dayjs(range.end).format("YYYY-MM-DD")}
+      />
+      <p className="text-sm text-fg-muted">
+        {t("max-range", { days: maxRange })}
+      </p>
+    </div>
   )
 }

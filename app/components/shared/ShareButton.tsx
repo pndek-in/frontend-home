@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useTranslation } from "react-i18next"
 import { Icon } from "@iconify-icon/react"
 
 import Link from "./Link"
@@ -12,6 +13,8 @@ type ShareButtonProps = {
 
 export default function ShareButton({ path }: ShareButtonProps) {
   const [isVisible, setIsVisible] = useState(false)
+  const [isTooltipVisible, setIsTooltipVisible] = useState(false)
+  const { t } = useTranslation()
   const link = `https://pndek.in/${path}`
 
   const socialMedias = [
@@ -33,15 +36,19 @@ export default function ShareButton({ path }: ShareButtonProps) {
   ]
 
   return (
-    <Tooltip content="Share">
+    <Tooltip
+      content={t("share")}
+      open={isTooltipVisible && !isVisible}
+      onOpenChange={setIsTooltipVisible}
+    >
       <Popover
         open={isVisible}
         onOpenChange={setIsVisible}
         side="bottom"
         align="center"
         trigger={
-          <IconButton aria-label="Share">
-            <Icon icon="mdi:share-variant-outline" className="text-info" />
+          <IconButton aria-label={t("share")}>
+            <Icon icon="mdi:share-variant-outline" />
           </IconButton>
         }
       >
@@ -55,7 +62,7 @@ export default function ShareButton({ path }: ShareButtonProps) {
               className="flex w-full items-center gap-2 rounded-control px-2 py-1.5 text-fg hover:bg-surface-hover"
             >
               <Icon icon={socialMedia.icon} className="text-lg" />
-              Share to {socialMedia.name}
+              {t("share-to", { name: socialMedia.name })}
             </Link>
           ))}
         </div>

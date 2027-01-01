@@ -1,5 +1,6 @@
 import { useState } from "react"
-import { QRCode } from "antd"
+import { useTranslation } from "react-i18next"
+import { QRCodeCanvas } from "@rc-component/qrcode"
 import { Icon } from "@iconify-icon/react"
 
 import Button from "./Button"
@@ -13,6 +14,8 @@ type QRButtonProps = {
 
 export default function QRButton({ path }: QRButtonProps) {
   const [isVisible, setIsVisible] = useState(false)
+  const [isTooltipVisible, setIsTooltipVisible] = useState(false)
+  const { t } = useTranslation()
   const link = `https://pndek.in/${path}?s=qr`
 
   const downloadQRCode = () => {
@@ -31,32 +34,36 @@ export default function QRButton({ path }: QRButtonProps) {
   }
 
   return (
-    <Tooltip content="QR Code">
+    <Tooltip
+      content={t("qr-code")}
+      open={isTooltipVisible && !isVisible}
+      onOpenChange={setIsTooltipVisible}
+    >
       <Popover
         open={isVisible}
         onOpenChange={setIsVisible}
         side="bottom"
         align="center"
         trigger={
-          <IconButton aria-label="QR Code">
+          <IconButton aria-label={t("qr-code")}>
             <Icon icon="mdi:qrcode-scan" />
           </IconButton>
         }
       >
-        <div id={`qr-${path}`} className="flex w-52 flex-col items-center gap-2">
-        <p className="break-all text-center font-semibold text-fg">{`pndek.in/${path}`}</p>
-        <div className="rounded-control bg-white p-2">
-          <QRCode
-            value={link}
-            size={180}
-            bordered={false}
-            bgColor="#fff"
-            errorLevel="H"
-          />
-        </div>
-        <Button onClick={downloadQRCode} isBlock>
-          Download
-        </Button>
+        <div id={`qr-${path}`} className="mx-auto flex w-52 flex-col items-center gap-2">
+          <p className="break-all text-center font-semibold text-fg">{`pndek.in/${path}`}</p>
+          <div className="rounded-control bg-white p-2">
+            <QRCodeCanvas
+              value={link}
+              size={180}
+              level="H"
+              role="img"
+              aria-label={t("qr-code")}
+            />
+          </div>
+          <Button onClick={downloadQRCode} isBlock>
+            {t("download")}
+          </Button>
         </div>
       </Popover>
     </Tooltip>

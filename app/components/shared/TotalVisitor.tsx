@@ -1,32 +1,12 @@
-import { useEffect, useState } from "react"
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler
-} from "chart.js"
-import { Line } from "react-chartjs-2"
+import { useTranslation } from "react-i18next"
+import dayjs from "dayjs"
+import "dayjs/locale/id.js"
 
 import { Card } from "~/components/ui/card"
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler
-)
+import { Chart } from "~/components/ui/chart"
 
 type DashboardTotalVisitorProps = {
-  label: string
+  /** Dates as YYYY-MM-DD */
   labels: string[]
   data: number[]
   title: string
@@ -34,52 +14,49 @@ type DashboardTotalVisitorProps = {
 }
 
 export default function DashboardTotalVisitor({
-  label,
   labels,
   data,
   title,
   isVerified
 }: DashboardTotalVisitorProps) {
-  // Resolve the themed accent color from CSS tokens so the chart flips with
-  // light/dark. Falls back to JLDS emerald before hydration.
-  const [accent, setAccent] = useState("#10b981")
-  useEffect(() => {
-    const styles = getComputedStyle(document.documentElement)
-    const value = styles.getPropertyValue("--accent").trim()
-    if (value) setAccent(value)
-  }, [])
-
-  const chartData = {
-    labels,
-    datasets: [
-      {
-        label,
-        data,
-        borderColor: accent,
-        backgroundColor: `${accent}1a`,
-        pointBackgroundColor: accent,
-        fill: true,
-        tension: 0.35
-      }
-    ]
-  }
-
-  const options = {
-    responsive: true,
-    plugins: {
-      legend: {
-        display: false
-      }
-    }
-  }
+  const { t, i18n } = useTranslation("dashboard")
+  const points = labels.map((date, i) => ({
+    label: dayjs(date).locale(i18n.language).format("D MMM"),
+    value: data[i]
+  }))
 
   return (
     <Card elevation="raised">
       <Card.Header title={title} />
-      <Card.Body className="pt-0">
-        <div className={isVerified ? "" : "select-none blur-xs"}>
-          <Line options={options} data={chartData} />
-        </div>
+      <Card.Body>
+        <Chart
+          series={[{ name: title, data: points }]}
+          height={260}
+          // No fractions of a visitor on the axis
+          valueFormat={(v) => (Number.isInteger(v) ? String(v) : "")}
+          aria-hidden
+          className={isVerified ? "" : "pointer-events-none select-none blur-xs"}
+        />
+        {isVerified && (
+          // The chart's data for screen readers
+          <table className="sr-only">
+            <caption>{title}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{t("date")}</th>
+                <th scope="col">{t("total")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {points.map(({ label, value }) => (
+                <tr key={label}>
+                  <th scope="row">{label}</th>
+                  <td>{value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </Card.Body>
     </Card>
   )

@@ -1,7 +1,14 @@
 import * as React from "react";
+import { useAnchoredPopup, AnchoredPortal } from "../anchored-popup";
 
 export type PopoverSide = "bottom" | "top";
 export type PopoverAlign = "start" | "center" | "end";
+
+interface TriggerProps {
+  onClick?: (e: React.MouseEvent) => void;
+  "aria-haspopup"?: React.AriaAttributes["aria-haspopup"];
+  "aria-expanded"?: boolean;
+}
 
 export interface PopoverProps {
   trigger: React.ReactElement;
@@ -31,7 +38,6 @@ export function Popover({
   const isControlled = controlledOpen != null;
   const [uncontrolled, setUncontrolled] = React.useState(defaultOpen);
   const open = isControlled ? controlledOpen : uncontrolled;
-  const ref = React.useRef<HTMLSpanElement>(null);
 
   const setOpen = React.useCallback(
     (v: boolean) => {
@@ -41,26 +47,20 @@ export function Popover({
     [isControlled, onOpenChange]
   );
 
-  React.useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open, setOpen]);
+  // The panel is portaled to <body> so a clipping ancestor (a Card's overflow: hidden,
+  // a scrolling table wrapper) can't crop it, and anchored to the trigger instead.
+  const { anchorRef, popupRef } = useAnchoredPopup<HTMLSpanElement, HTMLDivElement>({
+    open,
+    side,
+    align,
+    gap: 8,
+    onDismiss: () => setOpen(false),
+  });
 
   const triggerEl = React.isValidElement(trigger)
-    ? React.cloneElement(trigger as React.ReactElement<any>, {
+    ? React.cloneElement(trigger as React.ReactElement<TriggerProps>, {
         onClick: (e: React.MouseEvent) => {
-          (trigger.props as any).onClick?.(e);
+          (trigger.props as TriggerProps).onClick?.(e);
           setOpen(!open);
         },
         "aria-haspopup": "dialog",
@@ -71,26 +71,29 @@ export function Popover({
   const origin = `${side === "top" ? "bottom" : "top"} ${align}`;
 
   return (
-    <span className={["jl-popover", className].filter(Boolean).join(" ")} ref={ref}>
+    <span className={["jl-popover", className].filter(Boolean).join(" ")} ref={anchorRef}>
       {triggerEl}
       {open && (
-        <div
-          className="jl-popover__pop"
-          role="dialog"
-          data-side={side}
-          data-align={align}
-          style={
-            {
-              "--_origin": origin,
-              "--_pad": padded ? undefined : "0",
-            } as React.CSSProperties
-          }
-        >
-          {arrow && <span className="jl-popover__arrow" aria-hidden="true" />}
-          {typeof children === "function"
-            ? children({ close: () => setOpen(false) })
-            : children}
-        </div>
+        <AnchoredPortal>
+          <div
+            ref={popupRef}
+            className="jl-popover__pop"
+            role="dialog"
+            data-side={side}
+            data-align={align}
+            style={
+              {
+                "--_origin": origin,
+                "--_pad": padded ? undefined : "0",
+              } as React.CSSProperties
+            }
+          >
+            {arrow && <span className="jl-popover__arrow" aria-hidden="true" />}
+            {typeof children === "function"
+              ? children({ close: () => setOpen(false) })
+              : children}
+          </div>
+        </AnchoredPortal>
       )}
     </span>
   );

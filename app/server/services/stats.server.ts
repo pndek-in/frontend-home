@@ -84,7 +84,7 @@ const assignChartStats = ({
 
   const merged = { ...list, ...chartData }
   Object.keys(merged).forEach((date) => {
-    labels.push(dayjs(date).format("DD MMM"))
+    labels.push(date)
     data.push(chartData[date] || 0)
   })
 

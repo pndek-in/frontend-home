@@ -1,10 +1,10 @@
-import { useEffect } from "react"
 import { Form } from "react-router"
 import { useTranslation } from "react-i18next"
-import { toast } from "react-toastify"
 
 import { Button, Input } from "~/components/shared"
 import { Alert } from "~/components/ui/alert"
+import { Field } from "~/components/ui/field"
+import useServerMessage from "~/utils/useServerMessage"
 
 type AuthFormProps = {
   actionData?: {
@@ -22,15 +22,7 @@ export default function AuthForm({
   type = "login"
 }: AuthFormProps) {
   const { t } = useTranslation("auth")
-
-  useEffect(() => {
-    if (actionData?.errors?.toast) {
-      toast.error(actionData?.errors?.toast, {
-        position: "top-center",
-        autoClose: 3000
-      })
-    }
-  }, [actionData])
+  const translateMessage = useServerMessage()
 
   return (
     <div className=" text-center">
@@ -40,28 +32,56 @@ export default function AuthForm({
       {type === "login" ? (
         <div className=" flex flex-col items-center p-1 sm:p-5">
           <Form id="auth-form" method="post" className=" flex w-full">
-            <div className="w-full flex flex-col items-stretch justify-start gap-3">
+            <div className="w-full flex flex-col items-stretch justify-start gap-4 text-left">
               {actionData?.errors?.toast ? (
-                <Alert tone="danger" className="text-left">
-                  {actionData.errors.toast}
+                <Alert tone="danger" role="alert" className="text-left">
+                  {translateMessage(actionData.errors.toast)}
                 </Alert>
               ) : null}
-              <Input
-                placeholder={t("input-email")}
-                name="email"
-                type="email"
-                autoComplete="email"
-                isError={!!actionData?.errors?.email}
-                errorText={actionData?.errors?.email}
-              />
-              <Input
-                placeholder={t("input-password")}
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                isError={!!actionData?.errors?.password}
-                errorText={actionData?.errors?.password}
-              />
+              <Field
+                label={t("input-email")}
+                htmlFor="email"
+                error={
+                  actionData?.errors?.email && (
+                    <span id="email-error">
+                      {translateMessage(actionData.errors.email)}
+                    </span>
+                  )
+                }
+              >
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  isError={!!actionData?.errors?.email}
+                  aria-describedby={
+                    actionData?.errors?.email ? "email-error" : undefined
+                  }
+                />
+              </Field>
+              <Field
+                label={t("input-password")}
+                htmlFor="password"
+                error={
+                  actionData?.errors?.password && (
+                    <span id="password-error">
+                      {translateMessage(actionData.errors.password)}
+                    </span>
+                  )
+                }
+              >
+                <Input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autoComplete="current-password"
+                  isError={!!actionData?.errors?.password}
+                  aria-describedby={
+                    actionData?.errors?.password ? "password-error" : undefined
+                  }
+                />
+              </Field>
               <Button id="submit-form" type="submit" isBlock className="mt-3">
                 {t("login-button")}
               </Button>

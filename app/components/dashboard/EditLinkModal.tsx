@@ -1,104 +1,51 @@
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useRef } from "react"
 import { useTranslation } from "react-i18next"
-import { Form, useNavigation } from "react-router"
-import dayjs, { Dayjs } from "dayjs"
+import { Form } from "react-router"
 
 import { Input, Button, CalendarTimePicker } from "~/components/shared"
 import { Dialog } from "~/components/ui/dialog"
 import { Field } from "~/components/ui/field"
-import { Tooltip } from "~/components/ui/tooltip"
 import { Checkbox } from "~/components/ui/checkbox"
 import { dateHelper } from "~/utils/helpers"
 
 type EditLinkProps = {
-  isModalVisible: boolean
-  setIsModalVisible: (value: boolean) => void
-  isSuccess?: boolean
+  onClose: () => void
+  actionData?: { success: boolean }
   data: {
     linkId: number
     path: string
     url: string
     description?: string
-    createdAt: number
     expiredAt?: number
-    totalClick: number
-    hasSecretCode: boolean
   }
 }
 
-export default function EditLink({
-  data,
-  isSuccess,
-  setIsModalVisible,
-  isModalVisible
-}: EditLinkProps) {
+/** Render only while open, so the fields start from the link's current values. */
+export default function EditLink({ data, actionData, onClose }: EditLinkProps) {
   const { t } = useTranslation("dashboard")
-  const navigation = useNavigation()
-  const [path, setPath] = useState(data.path || "")
-  const [description, setDescription] = useState(data.description || "")
-  const [expiredAt, setExpiredAt] = useState<Dayjs | null>(dayjs())
-  const [secretCode, setSecretCode] = useState("")
   const [isEditSecretCode, setIsEditSecretCode] = useState(false)
 
-  const handleEditSecretCode = useCallback(() => {
-    setIsEditSecretCode((prev) => !prev)
-  }, [])
-
-  const onChangeExpiredAt = useCallback((value: Dayjs) => {
-    setExpiredAt(value)
-  }, [])
-
-  const resetExpiredAt = () => {
-    const expire = data.expiredAt
-      ? dayjs(dateHelper.unixTimestampToDate(data.expiredAt))
-      : null
-    setExpiredAt(expire)
-  }
-
-  const resetForm = () => {
-    setPath(data.path || "")
-    setDescription(data.description || "")
-    resetExpiredAt()
-    setSecretCode("")
-  }
-
-  const closeModal = useCallback(() => {
-    setIsModalVisible(false)
-    if (!isSuccess) {
-      resetForm()
-    }
-  }, [resetForm])
-
+  // Ignore the result of whatever was submitted before this was opened
+  const previousActionData = useRef(actionData)
   useEffect(() => {
-    if (isSuccess) {
-      closeModal()
-    }
-  }, [navigation.state])
-
-  useEffect(() => {
-    resetExpiredAt()
-  }, [])
-
-  const handleDescChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      setDescription(e.target.value)
-    },
-    []
-  )
+    if (actionData === previousActionData.current) return
+    previousActionData.current = actionData
+    if (actionData?.success) onClose()
+  }, [actionData, onClose])
 
   return (
     <Dialog
-      open={isModalVisible}
-      onClose={closeModal}
+      open
+      onClose={onClose}
       size="md"
       title={t("edit-link")}
-      description={data.url}
+      closeLabel={t("close", { ns: "common" })}
+      description={<span className="break-all">{data.url}</span>}
     >
       <Form
-        key={data.linkId}
         id={`edit-link-${data.linkId}`}
         method="post"
-        action="/dashboard/links"
+        action="/dashboard/links?status=active"
         className="space-y-4 pt-4 pb-6"
       >
         <input type="hidden" name="linkId" value={data.linkId} />
@@ -107,12 +54,9 @@ export default function EditLink({
           <Input
             id={`edit-path-${data.linkId}`}
             prefix="pndek.in/"
-            variant="prefix"
-            placeholder={t("short-link")}
             name="path"
-            type="text"
-            value={path}
-            onChange={(e) => setPath(e.target.value)}
+            required
+            defaultValue={data.path}
           />
         </Field>
 
@@ -121,42 +65,47 @@ export default function EditLink({
             id={`edit-desc-${data.linkId}`}
             placeholder={t("placeholder-input-url-description")}
             name="description"
-            type="text"
-            value={description}
-            onChange={handleDescChange}
+            defaultValue={data.description || ""}
           />
         </Field>
 
         <Field label={t("expires")}>
           <CalendarTimePicker
-            placeholder={t("placeholder-input-url-expired-at")}
+            label={t("expires")}
             name="expiredAt"
-            value={!!expiredAt ? expiredAt : null}
-            onChange={onChangeExpiredAt}
+            defaultValue={
+              data.expiredAt
+                ? dateHelper.unixTimestampToDate(data.expiredAt)
+                : null
+            }
           />
         </Field>
 
         <Checkbox
           id={`editSecretCode-${data.linkId}`}
           name="editSecretCode"
-          label={t("additional-config")}
+          label={t("change-secret-code")}
           checked={isEditSecretCode}
-          onChange={handleEditSecretCode}
+          onChange={() => setIsEditSecretCode(!isEditSecretCode)}
         />
 
         {isEditSecretCode && (
-          <Field label={t("secret-code")} hint={t("tooltip-input-url-secret-code")}>
-            <Tooltip content={t("tooltip-input-url-secret-code")}>
-              <span className="block w-full">
-                <Input
-                  placeholder={t("placeholder-input-url-secret-code")}
-                  name="secretCode"
-                  type="password"
-                  value={secretCode}
-                  onChange={(e) => setSecretCode(e.target.value)}
-                />
+          <Field
+            label={t("secret-code")}
+            htmlFor={`edit-secret-code-${data.linkId}`}
+            hint={
+              <span id={`edit-secret-code-hint-${data.linkId}`}>
+                {t("hint-change-secret-code")}
               </span>
-            </Tooltip>
+            }
+          >
+            <Input
+              id={`edit-secret-code-${data.linkId}`}
+              aria-describedby={`edit-secret-code-hint-${data.linkId}`}
+              name="secretCode"
+              type="password"
+              autoComplete="new-password"
+            />
           </Field>
         )}
 

@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap');
 
-/* Imported without cascade layers on purpose: components/ui, antd and toast
+/* Imported without cascade layers on purpose: components/ui and toast
    styles are unlayered, and unlayered rules always beat layered ones.
 
    `inline reference` keeps Tailwind's own theme values out of :root. The JLDS
@@ -55,6 +55,41 @@
   --shadow-token: var(--shadow-md);
   --shadow-token-lg: var(--shadow-lg);
   --shadow-token-xl: var(--shadow-xl);
+}
+
+/* ============================================================
+   JLDS — Breakpoints & responsive tokens.
+   The single source of truth for where layouts adapt.
+
+   NOTE: CSS custom properties CANNOT be used inside @media()
+   queries. These vars are the canonical values to document and
+   to read from JS (getComputedStyle) for behavior swaps like
+   Dialog→sheet. In CSS, write the matching literal px in your
+   @media / @container query and keep it in sync with these.
+   ============================================================ */
+:root {
+  /* Breakpoints — max-width thresholds at which a layout simplifies. */
+  --bp-mobile:  600px;   /* single column · sheets · bottom nav        */
+  --bp-tablet:  900px;   /* sidebar → overlay drawer · 2-col grids     */
+  --bp-desktop: 1200px;  /* full multi-pane / resizable layouts        */
+
+  /* Touch ergonomics — minimum interactive size on coarse pointers. */
+  --target-min:         44px;  /* iOS/Android minimum hit target  */
+  --target-comfortable: 48px;  /* preferred for primary actions   */
+
+  /* Safe-area insets — notches, home indicators, rounded corners.
+     Resolve to 0 on devices without insets, so they are always safe
+     to add into padding (AppShell header, bottom nav, bottom sheets). */
+  --safe-top:    env(safe-area-inset-top,    0px);
+  --safe-right:  env(safe-area-inset-right,  0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left:   env(safe-area-inset-left,   0px);
+
+  /* Bottom-sheet primitive — the mobile form of Dialog/Drawer/menus. */
+  --sheet-radius:    20px;    /* top corners only                 */
+  --sheet-handle-w:  36px;    /* grab handle width                */
+  --sheet-handle-h:  4px;     /* grab handle height               */
+  --sheet-max-h:     92dvh;   /* sheet never covers the full view */
 }
 
 /* ============================================================
@@ -124,7 +159,7 @@
   /* --- Text --- */
   --text-primary:   #161b18;
   --text-secondary: #5a655f;
-  --text-tertiary:  #8a948f;
+  --text-tertiary:  #65706a;
   --text-disabled:  #aab2ad;
   --text-inverse:   var(--neutral-25);
   --text-brand:     var(--brand-600);
@@ -136,13 +171,15 @@
   --accent-active: var(--brand-800);
   --accent-subtle: var(--brand-50);
   --accent-muted:  var(--brand-100);
-  --accent-ring:   color-mix(in srgb, var(--brand-500) 35%, transparent);
+  --accent-ring:   color-mix(in srgb, var(--brand-500) 90%, transparent); /* 3:1 on every surface */
 
   /* --- Semantic: success / warning / danger / info --- */
-  --success:        #16a34a;  --success-hover: #15803d;  --success-subtle: #e7f6ec;  --success-text: #15803d;
+  --success:        #16a34a;  --success-hover: #15803d;  --success-subtle: #e7f6ec;  --success-text: #14783a;
   --warning:        #d97706;  --warning-hover: #b45309;  --warning-subtle: #fdf3e0;  --warning-text: #b45309;
   --danger:         #dc2626;  --danger-hover:  #b91c1c;  --danger-subtle:  #fdecea;  --danger-text:  #b91c1c;
   --info:           #0284c7;  --info-hover:    #0369a1;  --info-subtle:    #e7f2fb;  --info-text:    #0369a1;
+  /* Fills behind white text (4.5:1), in both themes. The plain ones are for dots, borders and charts. */
+  --success-solid: #15803d;  --warning-solid: #b45309;  --danger-solid: #dc2626;  --info-solid: #0369a1;
 
   /* --- Typography (Geist, 14px base) --- */
   --font-sans:    'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -224,7 +261,7 @@
   --shadow-inset: inset 0 1px 0 hsl(0 0% 100% / 0.6);
   --shadow-hairline: 0 0 0 1px hsl(var(--shadow-color) / 0.06);
   --ring-focus:   0 0 0 3px var(--accent-ring);
-  --ring-danger:  0 0 0 3px color-mix(in srgb, var(--danger) 30%, transparent);
+  --ring-danger:  0 0 0 3px color-mix(in srgb, var(--danger) 75%, transparent);
   --elevation-card:    var(--shadow-sm);
   --elevation-raised:  var(--shadow-md);
   --elevation-popover: var(--shadow-lg);
@@ -269,24 +306,24 @@
   /* Text */
   --text-primary:   #eaf1ed;
   --text-secondary: #a3b0aa;
-  --text-tertiary:  #72807a;
+  --text-tertiary:  #84928c;
   --text-disabled:  #515b56;
   --text-inverse:   var(--neutral-950);
   --text-brand:     var(--brand-400);
   --text-on-brand:  #ffffff;
 
-  /* Accent (dark: hover LIGHTENS, active deepens) */
-  --accent:        var(--brand-500);
-  --accent-hover:  var(--brand-400);
-  --accent-active: var(--brand-600);
+  /* Accent (dark: also deepens, since white text needs 4.5:1 on it) */
+  --accent:        color-mix(in srgb, var(--brand-500) 75%, var(--brand-600));
+  --accent-hover:  var(--brand-600);
+  --accent-active: var(--brand-700);
   --accent-subtle: #15271f;
   --accent-muted:  #1d3a2d;
-  --accent-ring:   color-mix(in srgb, var(--brand-400) 40%, transparent);
+  --accent-ring:   color-mix(in srgb, var(--brand-400) 80%, transparent);
 
   /* Semantic */
   --success:        var(--green-500);  --success-hover: var(--green-400);  --success-subtle: #112a1c;  --success-text: var(--green-700);
   --warning:        var(--amber-500);  --warning-hover: var(--amber-400);  --warning-subtle: #2c2310;  --warning-text: var(--amber-700);
-  --danger:         var(--red-500);    --danger-hover:  var(--red-400);    --danger-subtle:  #2d1517;  --danger-text:  var(--red-700);
+  --danger:         var(--red-500);    --danger-hover:  #b91c1c;           --danger-subtle:  #2d1517;  --danger-text:  var(--red-700);
   --info:           var(--sky-500);    --info-hover:    var(--sky-400);    --info-subtle:    #0f2433;  --info-text:    var(--sky-700);
 
   /* Shadows (dark: deeper, higher alpha) */
@@ -299,6 +336,36 @@
   --shadow-2xl: 0 18px 40px hsl(var(--shadow-color) / 0.50), 0 48px 96px hsl(var(--shadow-color) / 0.62);
   --shadow-inset: inset 0 1px 0 hsl(0 0% 100% / 0.05);
   --shadow-hairline: 0 0 0 1px hsl(0 0% 100% / 0.04);
+}
+
+/* ============================================================
+   pndek.in accent: black in light, white in dark. Kept apart from
+   the JLDS tokens above so syncing those doesn't undo it.
+   ============================================================ */
+:root {
+  --accent:        #111111;
+  --accent-hover:  #333333;
+  --accent-active: #000000;
+  --accent-subtle: #ebebeb;
+  --accent-muted:  #dcdcdc;
+  --accent-ring:   color-mix(in srgb, #111111 65%, transparent);
+  --border-focus:  #111111;
+  --text-brand:    #111111;
+}
+[data-theme="dark"] {
+  --accent:        #f5f5f5;
+  --accent-hover:  #d9d9d9;
+  --accent-active: #bfbfbf;
+  --accent-subtle: #262626;
+  --accent-muted:  #363636;
+  --accent-ring:   color-mix(in srgb, #ffffff 65%, transparent);
+  --border-focus:  #f5f5f5;
+  --text-brand:    #ffffff;
+  --text-on-brand: #111111;
+}
+/* These use --text-on-brand on a fill that isn't the accent, so it stays white. */
+[data-theme="dark"] :is(.jl-btn--danger, .jl-badge--solid:not(.jl-badge--brand), .jl-switch__input:not(:checked) + .jl-switch__track) {
+  --text-on-brand: #ffffff;
 }
 
 /* --- Base resets --- */

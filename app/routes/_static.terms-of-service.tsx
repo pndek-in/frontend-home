@@ -15,15 +15,15 @@ type Article = {
 }
 
 export const handle = {
-  i18n: ["meta", "privacy"]
+  i18n: ["meta", "tos"]
 }
 
 export const meta: MetaFunction = () => {
   const { t } = useTranslation("meta")
 
   return [
-    { title: t("meta-privacy-title") },
-    { name: "description", content: t("meta-privacy-desc") }
+    { title: t("meta-terms-title") },
+    { name: "description", content: t("meta-terms-desc") }
   ]
 }
 
@@ -146,12 +146,12 @@ export default function PrivacyPolicy() {
   ]
 
   return (
-    <div className=" min-h-screen flex items-center p-4 sm:p-32 flex-col">
+    <main className="mx-auto min-h-screen w-full max-w-[70ch] px-4 py-10 sm:py-20">
       <Article
-        title={"Ketentuan Layanan Aplikasi pndek.in"}
+        title={`${t("terms-of-service", { ns: "common" })} pndek.in`}
         articles={articles}
         latestUpdate={latestUpdate}
       />
-    </div>
+    </main>
   )
 }

@@ -22,8 +22,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
   try {
     // Sent to the browser, so never include the token
-    const { isVerified } = await authenticate(user.token)
-    return { user: { isVerified } }
+    const { isVerified, email } = await authenticate(user.token)
+    return { user: { isVerified, email } }
   } catch (err: any) {
     if (err.status !== 401) throw err
 
@@ -48,7 +48,7 @@ export default function Index() {
   return (
     <main className="mx-auto flex min-h-[calc(100vh-64px-60px)] w-full gap-0 p-4 sm:gap-6 lg:max-w-7xl">
       {/* Sidebar */}
-      <aside className="sticky top-[calc(16px+64px)] hidden h-min w-64 shrink-0 flex-col gap-1 rounded-card border border-line bg-surface p-3 shadow-token sm:flex">
+      <aside className="sticky top-[calc(16px+64px)] jl-card jl-card--raised hidden h-min w-64 shrink-0 gap-1 p-3 sm:flex">
         <p className="px-3 pb-2 pt-1 text-xs font-semibold uppercase tracking-wider text-fg-subtle">
           {t("dashboard", { ns: "common" })}
         </p>
@@ -59,6 +59,7 @@ export default function Index() {
               <Link
                 key={i}
                 to={menu.url}
+                aria-current={active ? "page" : undefined}
                 className={`group flex items-center gap-3 rounded-control px-3 py-2.5 text-sm font-semibold transition-colors ${
                   active
                     ? "bg-brand-subtle text-brand-text"
@@ -81,14 +82,15 @@ export default function Index() {
       {/* Content */}
       <div className="h-min w-full min-w-0">
         {/* Mobile nav */}
-        <nav className="mb-4 flex gap-2 overflow-x-auto rounded-card border border-line bg-surface p-2 shadow-token sm:hidden">
+        <nav className="jl-card jl-card--raised mb-4 flex-row gap-1 overflow-x-auto p-2 sm:hidden">
           {dashboardMenu.map((menu, i) => {
             const active = isActive(menu.url)
             return (
               <Link
                 key={i}
                 to={menu.url}
-                className={`flex shrink-0 items-center gap-2 rounded-control px-3 py-2 text-sm font-semibold transition-colors ${
+                aria-current={active ? "page" : undefined}
+                className={`flex flex-auto shrink-0 items-center justify-center gap-1.5 rounded-control px-2 py-3 text-sm font-semibold transition-colors ${
                   active
                     ? "bg-brand-subtle text-brand-text"
                     : "text-fg-muted hover:text-fg"
@@ -102,7 +104,17 @@ export default function Index() {
         </nav>
 
         {!user?.isVerified && (
-          <Alert tone="warning" className="mb-4">
+          <Alert
+            tone="warning"
+            className="mb-4"
+            action={
+              !isActive("/dashboard/settings") && (
+                <Link to="/dashboard/settings" className="underline">
+                  {t("banner-not-verified-action", { ns: "common" })}
+                </Link>
+              )
+            }
+          >
             {t("banner-not-verified", { ns: "common" })}
           </Alert>
         )}

@@ -1,7 +1,7 @@
 .jl-tooltip { position: relative; display: inline-flex; }
 .jl-tooltip__pop {
   position: absolute;
-  z-index: 50;
+  z-index: 140; /* above the popups (130), whose contents can have tooltips */
   background: var(--surface-inverse);
   color: var(--text-inverse);
   font-size: var(--text-xs);
@@ -26,3 +26,32 @@
 .jl-tooltip__pop[data-side="bottom"] .jl-tooltip__arrow { top: -3px; left: 50%; margin-left: -3.5px; }
 .jl-tooltip__pop[data-side="left"] .jl-tooltip__arrow   { right: -3px; top: 50%; margin-top: -3.5px; }
 .jl-tooltip__pop[data-side="right"] .jl-tooltip__arrow  { left: -3px; top: 50%; margin-top: -3.5px; }
+
+/* Anchored to the viewport (see the anchored-popup primitive). The positioner writes
+   top/left itself and flips the bubble when there's no room, so the arrow follows the
+   side it actually landed on rather than the requested data-side. */
+.jl-tooltip__pop[data-jl-placement="top"] .jl-tooltip__arrow    { top: auto; bottom: -3px; left: 50%; right: auto; margin: 0 0 0 -3.5px; }
+.jl-tooltip__pop[data-jl-placement="bottom"] .jl-tooltip__arrow { bottom: auto; top: -3px; left: 50%; right: auto; margin: 0 0 0 -3.5px; }
+.jl-tooltip__pop[data-jl-placement="left"] .jl-tooltip__arrow   { left: auto; right: -3px; top: 50%; bottom: auto; margin: -3.5px 0 0 0; }
+.jl-tooltip__pop[data-jl-placement="right"] .jl-tooltip__arrow  { right: auto; left: -3px; top: 50%; bottom: auto; margin: -3.5px 0 0 0; }
+
+/* React/Vue keep the bubble mounted in <body> so both fades can play. Before its first
+   anchoring it has no coordinates, so pin it out of the way — an in-flow leftover at
+   `top: 100%` of the page would extend the scrollable area. It is invisible either way. */
+.jl-tooltip__pop:not([data-jl-anchored]):not([data-jl-placement]) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  translate: none;
+}
+
+/* Responsive — Tier 2. Touch devices have no hover, so suppress the tooltip there
+   rather than letting it flash on tap. Essential info should never live only in a
+   tooltip. */
+@media (hover: none) {
+  .jl-tooltip__pop { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jl-tooltip, .jl-tooltip * { transition: none !important; animation: none !important; }
+}

@@ -28,7 +28,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       .join(" ");
 
     return (
-      <button ref={ref} className={cls} {...props}>
+      <button ref={ref} type="button" className={cls} {...props}>
         {children}
       </button>
     );

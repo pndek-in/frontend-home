@@ -17,6 +17,11 @@
 .jl-tag--button { cursor: pointer; }
 .jl-tag--button:hover { border-color: var(--border-strong); background: var(--bg-subtle); }
 .jl-tag--selected { background: var(--accent-subtle); border-color: var(--accent); color: var(--text-brand); }
+.jl-tag--brand   { background: var(--accent-subtle); border-color: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--text-brand); }
+.jl-tag--success { background: var(--success-subtle); border-color: color-mix(in srgb, var(--success) 30%, transparent); color: var(--success-text); }
+.jl-tag--warning { background: var(--warning-subtle); border-color: color-mix(in srgb, var(--warning) 30%, transparent); color: var(--warning-text); }
+.jl-tag--danger  { background: var(--danger-subtle); border-color: color-mix(in srgb, var(--danger) 30%, transparent); color: var(--danger-text); }
+.jl-tag--info    { background: var(--info-subtle); border-color: color-mix(in srgb, var(--info) 30%, transparent); color: var(--info-text); }
 .jl-tag svg { width: 1.05em; height: 1.05em; }
 .jl-tag__remove {
   display: inline-flex;
@@ -28,7 +33,7 @@
   border: none;
   padding: 0;
   background: transparent;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   cursor: pointer;
   border-radius: 50%;
   transition: var(--transition-control);
