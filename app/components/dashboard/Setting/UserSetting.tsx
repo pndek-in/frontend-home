@@ -24,11 +24,11 @@ export default function UserSetting({ isEmailSent }: UserSettingProps) {
             </p>
             {isVerified ? (
               <Badge color="success" pill>
-                <Icon icon="mdi:check-decagram" /> Verified
+                <Icon icon="mdi:check-decagram" /> {t("verified")}
               </Badge>
             ) : (
               <Badge color="warning" pill>
-                Unverified
+                {t("unverified")}
               </Badge>
             )}
           </div>

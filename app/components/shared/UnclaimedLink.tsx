@@ -21,7 +21,7 @@ export default function UnclaimedLink({ linkData }: UnclaimedLinkProps) {
 
   const copyText = (path: string) => {
     navigator.clipboard.writeText(`pndek.in/${path}`)
-    toast.success("Copied to clipboard", {
+    toast.success(t("copied"), {
       toastId: "copy-to-clipboard",
       position: "top-center",
       autoClose: 1000
@@ -33,16 +33,18 @@ export default function UnclaimedLink({ linkData }: UnclaimedLinkProps) {
       <Card.Body className="space-y-3">
         <div className="flex flex-col gap-1 text-left">
           <div className="flex items-center gap-2">
-            <button
-              onClick={() => copyText(linkData.path)}
-              className="group min-w-0 text-start"
-            >
-              <h2 className="break-all text-lg font-bold text-fg group-hover:underline">
+            <h2 className="min-w-0 text-lg font-bold text-fg">
+              <button
+                type="button"
+                title={t("copy")}
+                onClick={() => copyText(linkData.path)}
+                className="break-all text-start hover:underline"
+              >
                 pndek.in/{linkData.path}
-              </h2>
-            </button>
+              </button>
+            </h2>
             <Badge color="warning" pill>
-              {t("claim").split(" ")[0]}
+              {t("unclaimed")}
             </Badge>
           </div>
           <a

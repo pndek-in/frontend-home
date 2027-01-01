@@ -60,6 +60,8 @@
   "restore": "Restore",
   "active": "Active",
   "expired": "Expired",
+  "verified": "Verified",
+  "unverified": "Unverified",
   "tooltip-secret-code": "This link is protected with a secret code",
   "change-secret-code": "Change secret code",
   "hint-change-secret-code": "Leave it blank to keep the current code",

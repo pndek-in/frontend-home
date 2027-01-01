@@ -49,8 +49,11 @@ export default function TelegramSetting({ token }: TelegramSettingProps) {
         {token ? (
           <div className="flex items-center gap-2 rounded-control border border-line bg-surface px-3 py-2">
             <span className="break-all font-mono text-sm text-fg">{token}</span>
-            <Tooltip content={t("copied")}>
-              <IconButton aria-label={t("copied")} onClick={copyToken}>
+            <Tooltip content={t("copy", { ns: "common" })}>
+              <IconButton
+                aria-label={t("copy", { ns: "common" })}
+                onClick={copyToken}
+              >
                 <Icon icon="line-md:clipboard" />
               </IconButton>
             </Tooltip>

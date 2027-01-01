@@ -25,7 +25,11 @@
   "redirect-failed": "Jika anda tidak dialihkan secara otomatis, silakan klik tautan di atas.",
   "show-password": "Tampilkan kata sandi",
   "copy": "Salin",
+  "copied": "Disalin ke papan klip",
+  "share": "Bagikan",
+  "share-to": "Bagikan ke {{name}}",
   "qr-code": "Kode QR",
   "download": "Unduh",
+  "unclaimed": "Belum diklaim",
   "secret-code-invalid": "Kode salah. Periksa kembali lalu coba lagi."
 }

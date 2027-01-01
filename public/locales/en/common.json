@@ -25,7 +25,11 @@
   "redirect-failed": "If you are not redirected automatically, please click the link above.",
   "show-password": "Show password",
   "copy": "Copy",
+  "copied": "Copied to clipboard",
+  "share": "Share",
+  "share-to": "Share to {{name}}",
   "qr-code": "QR code",
   "download": "Download",
+  "unclaimed": "Unclaimed",
   "secret-code-invalid": "That code is not correct. Check it and try again."
 }
