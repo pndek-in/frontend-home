@@ -1,4 +1,5 @@
 import { Icon } from "@iconify-icon/react"
+import { useTranslation } from "react-i18next"
 
 import { clientCookie } from "~/utils/helpers"
 import { Theme } from "~/types/theme"
@@ -8,12 +9,14 @@ export default function ToggleThemeButton({
   theme = Theme.Light,
   onThemeChanged = (_: string) => {}
 }) {
+  const { t } = useTranslation()
   const isDark = theme === Theme.Dark
 
   const onSwitchChange = () => {
     const newTheme = isDark ? Theme.Light : Theme.Dark // Toggle theme
     document.cookie = clientCookie.stringify("theme", newTheme, {
-      httpOnly: false
+      httpOnly: false,
+      maxAge: 31536000 // a year
     })
     document.documentElement.classList.remove(Theme.Light, Theme.Dark)
     document.documentElement.classList.add(newTheme)
@@ -26,16 +29,16 @@ export default function ToggleThemeButton({
     <div className="flex items-center gap-2">
       <Icon
         icon="line-md:sun-rising-loop"
-        className={isDark ? "text-gray-500" : "text-amber-400"}
+        className={isDark ? "text-fg-subtle" : "text-warning"}
       />
       <Switch
         checked={isDark}
         onChange={onSwitchChange}
-        aria-label="Toggle dark mode"
+        aria-label={t("dark-mode")}
       />
       <Icon
         icon="line-md:moon-loop"
-        className={isDark ? "text-sky-300" : "text-gray-400"}
+        className={isDark ? "text-info" : "text-fg-subtle"}
       />
     </div>
   )
