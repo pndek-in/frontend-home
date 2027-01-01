@@ -13,11 +13,12 @@ export default function GlobalLoading() {
       setProgress(10) // Initial progress when loading starts
       intervalId = setInterval(() => {
         setProgress((prevProgress) =>
-          prevProgress < 100 ? prevProgress + 10 : prevProgress
+          prevProgress < 90 ? prevProgress + 10 : prevProgress
         )
       }, 100)
     } else {
-      setProgress(100) // Complete the progress when loading finishes
+      // Complete the progress when loading finishes, if it ever started
+      setProgress((prevProgress) => (prevProgress > 0 ? 100 : 0))
     }
 
     return () => {
