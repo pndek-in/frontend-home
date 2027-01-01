@@ -25,6 +25,8 @@ import {
   claimLink
 } from "~/server/services/link.server"
 
+export { default as ErrorBoundary } from "~/components/dashboard/LoadError"
+
 export const meta: MetaFunction = () => {
   const { t } = useTranslation("meta")
 
@@ -42,19 +44,21 @@ export async function loader({ request, url }: LoaderFunctionArgs) {
   }
 
   const statusNum = status === "active" ? 1 : 0
-  let lists: any[] = []
-
-  try {
-    const userData = await authenticate(user.token)
-    lists = await getLinkList(userData.userId, statusNum)
-  } catch {}
+  const userData = await authenticate(user.token)
+  const lists: any[] = await getLinkList(userData.userId, statusNum)
 
   const masonryLists = {
     left: lists.filter((_: any, i: number) => i % 2 === 0),
     right: lists.filter((_: any, i: number) => i % 2 === 1)
   }
 
-  return { lists, masonryLists, status: statusNum, linkData }
+  return {
+    lists,
+    masonryLists,
+    status: statusNum,
+    // It is an active link, so it does not belong with the archived ones
+    linkData: statusNum === 1 ? linkData : {}
+  }
 }
 
 export const action = async ({ request }: ActionFunctionArgs) => {

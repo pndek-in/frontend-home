@@ -14,6 +14,8 @@ import {
   requestVerifEmail
 } from "~/server/services/auth.server"
 
+export { default as ErrorBoundary } from "~/components/dashboard/LoadError"
+
 export const meta: MetaFunction = () => {
   const { t } = useTranslation("meta")
 
