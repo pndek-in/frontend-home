@@ -15,36 +15,31 @@ export default function UserSetting({ isEmailSent }: UserSettingProps) {
   const isVerified = context.user?.isVerified
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-col gap-4 rounded-card border border-line bg-app p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2">
-            <p className="font-semibold text-fg">
-              {t("request-verification-email")}
-            </p>
-            {isVerified ? (
-              <Badge color="success" pill>
-                <Icon icon="mdi:check-decagram" /> {t("verified")}
-              </Badge>
-            ) : (
-              <Badge color="warning" pill>
-                {t("unverified")}
-              </Badge>
-            )}
-          </div>
-        </div>
+    <div className="flex flex-col gap-4 rounded-card border border-line bg-app p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="break-all font-semibold text-fg">{context.user?.email}</p>
+        {isVerified ? (
+          <Badge color="success" pill>
+            <Icon icon="mdi:check-decagram" /> {t("verified")}
+          </Badge>
+        ) : (
+          <Badge color="warning" pill>
+            {t("unverified")}
+          </Badge>
+        )}
+      </div>
+      {!isVerified && (
         <Form method="post" action="/dashboard/settings">
           <Button
             type="submit"
-            variant="secondary"
-            disabled={isVerified || isEmailSent}
+            disabled={isEmailSent}
             name="intent"
             value="request-verification-email"
           >
-            {isEmailSent ? t("email-sent") : t("send-email")}
+            {isEmailSent ? t("email-sent") : t("request-verification-email")}
           </Button>
         </Form>
-      </div>
+      )}
     </div>
   )
 }

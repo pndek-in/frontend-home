@@ -22,8 +22,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
   try {
     // Sent to the browser, so never include the token
-    const { isVerified } = await authenticate(user.token)
-    return { user: { isVerified } }
+    const { isVerified, email } = await authenticate(user.token)
+    return { user: { isVerified, email } }
   } catch (err: any) {
     if (err.status !== 401) throw err
 
@@ -104,7 +104,17 @@ export default function Index() {
         </nav>
 
         {!user?.isVerified && (
-          <Alert tone="warning" className="mb-4">
+          <Alert
+            tone="warning"
+            className="mb-4"
+            action={
+              !isActive("/dashboard/settings") && (
+                <Link to="/dashboard/settings" className="underline">
+                  {t("banner-not-verified-action", { ns: "common" })}
+                </Link>
+              )
+            }
+          >
             {t("banner-not-verified", { ns: "common" })}
           </Alert>
         )}
