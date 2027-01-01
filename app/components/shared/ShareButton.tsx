@@ -48,7 +48,7 @@ export default function ShareButton({ path }: ShareButtonProps) {
         align="center"
         trigger={
           <IconButton aria-label={t("share")}>
-            <Icon icon="mdi:share-variant-outline" className="text-info" />
+            <Icon icon="mdi:share-variant-outline" />
           </IconButton>
         }
       >

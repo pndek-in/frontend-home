@@ -47,7 +47,7 @@ export default function CreateForm({ actionData }: CreateFormProps) {
     <Form
       method="post"
       action="/dashboard/links?status=active"
-      className="flex flex-col gap-4 rounded-card border border-line bg-surface p-4 shadow-token sm:p-5"
+      className="jl-card jl-card--raised gap-4 p-4 sm:p-5"
       ref={$form}
     >
       <div className="flex w-full rounded-card border border-line bg-app p-2">

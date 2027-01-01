@@ -7,6 +7,7 @@ import {
   CalendarRangePicker,
   Button
 } from "~/components/shared"
+import { Card } from "~/components/ui/card"
 import { Stat } from "~/components/ui/stat"
 
 type AnalyticPageProps = {
@@ -40,7 +41,7 @@ export default function AnalyticPage({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-card border border-line bg-surface p-4 shadow-token">
+      <Card elevation="raised" className="p-4">
         <Form
           method="post"
           action={action}
@@ -51,7 +52,7 @@ export default function AnalyticPage({
             {t("apply")}
           </Button>
         </Form>
-      </div>
+      </Card>
 
       <Stat.Group className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {statsData.counters.map((detail) => (

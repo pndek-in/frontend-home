@@ -10,6 +10,7 @@ import { Icon } from "@iconify-icon/react"
 import { Dashboard } from "~/components"
 import { UnclaimedLink } from "~/components/shared"
 import { SegmentedControl } from "~/components/ui/segmented-control"
+import { Card } from "~/components/ui/card"
 import { EmptyState } from "~/components/ui/empty-state"
 import PageHeader from "~/components/dashboard/PageHeader"
 import { dateHelper, isUrlValid } from "~/utils/helpers"
@@ -233,7 +234,7 @@ export default function DashboardLinks() {
           </div>
         </div>
       ) : (
-        <div className="mt-4 rounded-card border border-line bg-surface p-6 shadow-token">
+        <Card elevation="raised" className="mt-4 p-6">
           <EmptyState
             icon={<Icon icon="line-md:external-link" />}
             title={t("no-links-title")}
@@ -243,7 +244,7 @@ export default function DashboardLinks() {
                 : t("no-links-inactive-desc")
             }
           />
-        </div>
+        </Card>
       )}
     </>
   )

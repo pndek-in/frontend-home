@@ -156,7 +156,7 @@ export default function LinkCard({ data, actionData }: LinkCardProps) {
                   onClick={() => setIsModalVisible(true)}
                   disabled={!context.user?.isVerified}
                 >
-                  <Icon icon="mdi:link-edit" className="text-brand-text" />
+                  <Icon icon="mdi:link-edit" />
                 </IconButton>
               </Tooltip>
               <ShareButton path={data.path} />
@@ -170,7 +170,7 @@ export default function LinkCard({ data, actionData }: LinkCardProps) {
               aria-label={t("analytics")}
               className="jl-iconbtn jl-iconbtn--ghost jl-iconbtn--md"
             >
-              <Icon icon="mdi:chart-areaspline" className="text-info" />
+              <Icon icon="mdi:chart-areaspline" className="text-fg-muted" />
             </Link>
           </Tooltip>
         </div>
@@ -194,7 +194,7 @@ export default function LinkCard({ data, actionData }: LinkCardProps) {
                 icon={
                   data.status === 1 ? "mdi:archive-arrow-down" : "mdi:restore"
                 }
-                className="text-danger"
+                className={data.status === 1 ? "text-danger" : ""}
               />
             </IconButton>
           </Form>

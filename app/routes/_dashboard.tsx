@@ -48,7 +48,7 @@ export default function Index() {
   return (
     <main className="mx-auto flex min-h-[calc(100vh-64px-60px)] w-full gap-0 p-4 sm:gap-6 lg:max-w-7xl">
       {/* Sidebar */}
-      <aside className="sticky top-[calc(16px+64px)] hidden h-min w-64 shrink-0 flex-col gap-1 rounded-card border border-line bg-surface p-3 shadow-token sm:flex">
+      <aside className="sticky top-[calc(16px+64px)] jl-card jl-card--raised hidden h-min w-64 shrink-0 gap-1 p-3 sm:flex">
         <p className="px-3 pb-2 pt-1 text-xs font-semibold uppercase tracking-wider text-fg-subtle">
           {t("dashboard", { ns: "common" })}
         </p>
@@ -82,7 +82,7 @@ export default function Index() {
       {/* Content */}
       <div className="h-min w-full min-w-0">
         {/* Mobile nav */}
-        <nav className="mb-4 flex gap-1 overflow-x-auto rounded-card border border-line bg-surface p-2 shadow-token sm:hidden">
+        <nav className="jl-card jl-card--raised mb-4 flex-row gap-1 overflow-x-auto p-2 sm:hidden">
           {dashboardMenu.map((menu, i) => {
             const active = isActive(menu.url)
             return (
