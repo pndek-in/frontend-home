@@ -1,22 +1,10 @@
-import { ceil } from 'jalutils'
+const compact = new Intl.NumberFormat("en", {
+  notation: "compact",
+  maximumFractionDigits: 1
+})
 
-const formatNumber = (num: number, separator?: string) => {
-  {
-    let suffix = ""
-
-    if (num > 999999) {
-      suffix = "M"
-      num = ceil(num / 1000000)
-    } else {
-      if (num > 999) {
-        suffix = "K"
-        num = ceil(num / 1000)
-      }
-    }
-
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, separator || '.') + suffix
-  }
-}
+/** 999, 1.5K, 1.2M */
+const formatNumber = (num: number) => compact.format(num)
 
 export default {
   formatNumber
