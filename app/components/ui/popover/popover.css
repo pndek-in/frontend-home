@@ -1,7 +1,7 @@
 .jl-popover { position: relative; display: inline-flex; }
 .jl-popover__pop {
   position: absolute;
-  z-index: 70;
+  z-index: 130; /* above Dialog 100, Drawer 110, CommandPalette 120; below Toast 200 */
   background: var(--surface-overlay);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
@@ -34,6 +34,43 @@
 .jl-popover__pop[data-align="end"]    .jl-popover__arrow { right: 16px; }
 .jl-popover__pop[data-align="center"] .jl-popover__arrow { left: 50%; margin-left: -5px; }
 
+/* Anchored to the viewport (see the anchored-popup primitive): the positioner writes
+   `left` itself, so the centering translate — and the keyframes that preserve it —
+   must not apply on top of it, or the panel lands half its width to the left. */
+.jl-popover__pop[data-jl-anchored][data-align="center"] {
+  transform: none;
+  animation-name: jl-popover-in;
+}
+/* The positioner flips the panel when there's no room below, so the arrow follows the
+   side it actually landed on rather than the requested `data-side`. */
+.jl-popover__pop[data-jl-placement="bottom"] .jl-popover__arrow { top: -6px; bottom: auto; transform: rotate(45deg); }
+.jl-popover__pop[data-jl-placement="top"]    .jl-popover__arrow { bottom: -6px; top: auto; transform: rotate(225deg); }
+
 @media (prefers-reduced-motion: reduce) {
   .jl-popover__pop { animation: none; }
 }
+
+/* Responsive — Tier 2 "Promote". Below mobile (--bp-mobile 600px) anchoring is
+   unreliable, so the popover docks as a bottom sheet (full-width, --sheet-radius,
+   arrow removed). Same trigger / outside-click / Esc behavior. */
+@media (max-width: 600px) {
+  .jl-popover__pop,
+  .jl-popover__pop[data-side="bottom"],
+  .jl-popover__pop[data-side="top"],
+  .jl-popover__pop[data-align="start"],
+  .jl-popover__pop[data-align="end"],
+  .jl-popover__pop[data-align="center"] {
+    position: fixed;
+    inset: auto 0 0 0;
+    top: auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    transform: none;
+    border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+    padding-bottom: calc(var(--_pad, var(--space-4)) + var(--safe-bottom));
+    animation-name: jl-popover-sheet;
+  }
+  .jl-popover__arrow { display: none; }
+}
+@keyframes jl-popover-sheet { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }

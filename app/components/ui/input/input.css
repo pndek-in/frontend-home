@@ -31,6 +31,54 @@
   font-size: inherit;
   color: var(--text-primary);
 }
+.jl-input:focus-visible { box-shadow: none; } /* the wrapper draws the ring */
 .jl-input::placeholder { color: var(--text-tertiary); }
-.jl-input-adorn { display: inline-flex; color: var(--text-tertiary); flex: none; }
+.jl-input-adorn { display: inline-flex; color: var(--text-secondary); flex: none; }
 .jl-input-adorn svg { width: 1.15em; height: 1.15em; }
+.jl-input-affix { flex: none; color: var(--text-secondary); font-size: 0.95em; white-space: nowrap; user-select: none; }
+.jl-input-clear {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.3em;
+  height: 1.3em;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+}
+.jl-input-clear:hover { color: var(--text-primary); background: var(--surface-hover); }
+.jl-input-clear svg { width: 0.9em; height: 0.9em; }
+
+/* Show/hide button for a password: a square the height of the field, against its right edge. */
+.jl-input-reveal {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_h);
+  height: var(--_h);
+  margin-right: calc(var(--space-3) * -1);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.jl-input-reveal:hover { color: var(--text-primary); }
+.jl-input-reveal:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -4px; }
+.jl-input-reveal svg { width: 18px; height: 18px; }
+.jl-input-reveal[aria-pressed="false"] .jl-input-reveal__slash { display: none; }
+/* Edge adds its own button to password fields. */
+.jl-input-wrap:has(.jl-input-reveal) .jl-input::-ms-reveal { display: none; }
+
+/* Responsive — Tier 1. On mobile: ≥44px height + 16px text (stops iOS focus
+   auto-zoom). The wrap is already full-width (width:100%). */
+@media (max-width: 600px) {
+  .jl-input-wrap { --_h: var(--target-min); font-size: 16px; }
+}

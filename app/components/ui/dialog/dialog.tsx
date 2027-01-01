@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useFocusTrap } from "../anchored-popup";
 
 export interface DialogProps {
   open: boolean;
@@ -6,6 +7,8 @@ export interface DialogProps {
   title?: React.ReactNode;
   description?: React.ReactNode;
   size?: "sm" | "md" | "lg";
+  /** Below --bp-mobile, render as a bottom sheet ("sheet", default) or stay centered ("center"). */
+  mobile?: "sheet" | "center";
   footer?: React.ReactNode;
   showClose?: boolean;
   className?: string;
@@ -18,15 +21,18 @@ export function Dialog({
   title,
   description,
   size = "md",
+  mobile = "sheet",
   footer,
   showClose = true,
   className = "",
   children,
 }: DialogProps) {
+  const panelRef = useFocusTrap<HTMLDivElement>(open);
+
   React.useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose?.();
+      if (e.key === "Escape" && !e.defaultPrevented) onClose?.();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -37,14 +43,19 @@ export function Dialog({
   return (
     <div
       className="jl-dialog__overlay"
+      data-mobile={mobile}
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose?.();
+        if (e.target !== e.currentTarget) return;
+        e.preventDefault(); // the press would take focus from where closing returns it
+        onClose?.();
       }}
     >
       <div
+        ref={panelRef}
         className={["jl-dialog", `jl-dialog--${size}`, className].filter(Boolean).join(" ")}
         role="dialog"
         aria-modal="true"
+        tabIndex={-1}
       >
         {(title || showClose) && (
           <div className="jl-dialog__header">

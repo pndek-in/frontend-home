@@ -8,8 +8,8 @@
   color: var(--text-primary);
   letter-spacing: var(--tracking-tight);
 }
-.jl-field__req { color: var(--danger); }
-.jl-field__hint { font-size: var(--text-sm); color: var(--text-tertiary); line-height: var(--leading-snug); }
+.jl-field__req { color: var(--danger-text); }
+.jl-field__hint { font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--leading-snug); }
 .jl-field__error {
   display: flex;
   align-items: center;
@@ -18,4 +18,4 @@
   color: var(--danger-text);
   line-height: var(--leading-snug);
 }
-.jl-field__optional { color: var(--text-tertiary); font-weight: var(--weight-regular); }
+.jl-field__optional { color: var(--text-secondary); font-weight: var(--weight-regular); }

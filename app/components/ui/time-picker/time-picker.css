@@ -1,0 +1,47 @@
+.jl-timepicker { position: relative; display: inline-flex; font-family: var(--font-sans); }
+.jl-timepicker__trigger {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-width: 0; width: 100%; box-sizing: border-box;
+  height: 38px; padding: 0 var(--space-3);
+  font: inherit; font-size: var(--text-base); text-align: left;
+  background: var(--surface-card); color: var(--text-primary);
+  border: 1px solid var(--border-default); border-radius: var(--radius-input);
+  cursor: pointer; transition: var(--transition-control);
+}
+.jl-timepicker--sm .jl-timepicker__trigger { height: 32px; font-size: var(--text-sm); }
+.jl-timepicker__trigger:hover { border-color: var(--border-strong); }
+.jl-timepicker__trigger:focus-visible,
+.jl-timepicker__trigger[aria-expanded="true"] { outline: none; border-color: var(--border-focus); box-shadow: var(--ring-focus); }
+.jl-timepicker__trigger:disabled { opacity: 0.55; cursor: not-allowed; }
+.jl-timepicker__icon { flex: none; color: var(--text-tertiary); display: inline-flex; }
+.jl-timepicker__icon svg { width: 16px; height: 16px; }
+.jl-timepicker__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.jl-timepicker__value[data-placeholder="true"] { color: var(--text-tertiary); }
+
+.jl-timepicker__pop {
+  position: absolute; top: 100%; left: 0; margin-top: var(--space-2);
+  z-index: 130; /* above Dialog 100, Drawer 110, CommandPalette 120; below Toast 200 */
+  width: 240px; box-sizing: border-box; padding: var(--space-3);
+  background: var(--surface-overlay); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl); box-shadow: var(--elevation-popover);
+  transform-origin: top left;
+  animation: jl-timepicker-in var(--duration-fast) var(--ease-emphasized);
+}
+.jl-timepicker__pop[data-align="end"] { left: auto; right: 0; transform-origin: top right; }
+@keyframes jl-timepicker-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .jl-timepicker__pop { animation: none; } }
+
+/* Below mobile (--bp-mobile 600px) the wheels open as a full-width bottom sheet. */
+@media (max-width: 600px) {
+  .jl-timepicker__trigger, .jl-timepicker--sm .jl-timepicker__trigger { min-height: 44px; }
+  .jl-timepicker__pop,
+  .jl-timepicker__pop[data-align="end"] {
+    position: fixed; inset: auto 0 0 0; width: auto; margin: 0;
+    padding: var(--space-4); padding-bottom: calc(var(--space-4) + var(--safe-bottom));
+    border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+    transform-origin: bottom center;
+    animation-name: jl-timepicker-sheet;
+  }
+}
+@keyframes jl-timepicker-sheet { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }

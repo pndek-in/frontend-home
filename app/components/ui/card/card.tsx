@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import * as React from "react";
 
 export type CardElevation = "flat" | "raised" | "floating";
@@ -15,7 +16,7 @@ export interface CardHeaderProps
   action?: React.ReactNode;
 }
 
-export interface CardSectionProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type CardSectionProps = React.HTMLAttributes<HTMLDivElement>;
 
 function CardRoot({
   elevation = "flat",
